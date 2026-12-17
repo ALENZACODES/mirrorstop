@@ -2,7 +2,7 @@
 
 *Ride one past. Come home on the other side.*
 
-Step-free ride-past detours for elevator-dependent and mobility-device riders, verified inside NVIDIA OpenShell.
+Step-free ride-past detours for elevator-dependent and mobility-device riders — modelled on **Toronto, Ontario, Canada's TTC Line 1 subway** (Toronto Transit Commission) and verified inside NVIDIA OpenShell.
 DEV OpenClaw Challenge: Round 2 entry for **A Clawmas Miracle** and the **North Pole Security Award for NVIDIA OpenShell**.
 
 Author: John K. License: [MIT](LICENSE). All code in this repository is new for this entry.
@@ -16,7 +16,7 @@ Author: John K. License: [MIT](LICENSE). All code in this repository is new for 
 
 ## Demo trip
 
-Line 1, **Bloor-Yonge to Davisville**. Davisville has **side platforms**. When its northbound platform lift is out, MIRRORSTOP rides past to **Eglinton** (the next station north, a **centre / island platform**), crosses at platform level with no lift, returns southbound, and exits by Davisville's verified southbound platform lift.
+**Toronto, Canada — TTC Line 1 (Yonge–University subway), Bloor-Yonge to Davisville.** The Toronto Transit Commission (TTC) operates Toronto's subway network. Davisville has **side platforms**. When its northbound platform lift is out, MIRRORSTOP rides past to **Eglinton** (the next station north, a **centre / island platform**), crosses at platform level with no lift, returns southbound, and exits by Davisville's verified southbound platform lift.
 
 **Disclaimer:** lift telemetry comes from a **deterministic local replay harness** (`mock/harness.py`), not a live TTC API. The corridor is a simplified TTC-inspired model for demonstration only. The Davisville accessible surface bus stop is a replay fixture **125 m outdoors**.
 
