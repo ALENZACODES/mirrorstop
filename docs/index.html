@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIRRORSTOP — 80s Demo Video (OpenClaw + NVIDIA OpenShell)</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0b1220; color: #f1f5f9; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; }
+    .wrap { max-width: 1080px; width: 100%; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: 0.02em; }
+    p { margin: 0 0 16px; color: #cbd5e1; line-height: 1.5; }
+    video { width: 100%; border-radius: 10px; background: #000; box-shadow: 0 12px 36px rgba(0,0,0,0.5); }
+    .links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .links a { color: #93c5fd; text-decoration: none; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; font-size: 0.95rem; }
+    .links a:hover { background: #1e293b; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>MIRRORSTOP — OpenClaw + NVIDIA OpenShell Demo (80s, 1080p, Captioned)</h1>
+    <p>Includes 15 seconds of live Judge UI capture (0:36–0:51) showing signed preference confirmation flipping SURFACE_FALLBACK to NO_VERIFIED_ROUTE and live NVIDIA OpenShell consent revocation (POST 202 → 403 policy_denied, receipts 1 → 1). Built by John K.</p>
+    <video controls playsinline preload="metadata" poster="assets/mirrorstop-cover-v2-dev.png">
+      <source src="https://github.com/ALENZACODES/mirrorstop/releases/download/v1.0.0/mirrorstop-demo-80s-r10.mp4" type="video/mp4" />
+      <source src="https://raw.githubusercontent.com/ALENZACODES/mirrorstop/main/assets/mirrorstop-demo-80s.mp4" type="video/mp4" />
+      Your browser does not support HTML5 video. <a href="https://github.com/ALENZACODES/mirrorstop/releases/download/v1.0.0/mirrorstop-demo-80s-r10.mp4">Download MP4</a>.
+    </video>
+    <div class="links">
+      <a href="https://github.com/ALENZACODES/mirrorstop">GitHub Repository</a>
+      <a href="https://github.com/ALENZACODES/mirrorstop/releases/download/v1.0.0/mirrorstop-demo-80s-r10.mp4">Direct MP4 Download</a>
+      <a href="https://github.com/ALENZACODES/mirrorstop/blob/main/artifacts/r10-evidence-bundle.md">Full Evidence Bundle (SHA-256 Verified)</a>
+      <a href="https://github.com/ALENZACODES/mirrorstop/blob/main/artifacts/round7-proof.md">Round 7 Unified Proof (MS-20261217-R7-1043)</a>
+    </div>
+  </div>
+</body>
+</html>
