@@ -1,0 +1,39 @@
+{
+  "consent": "WITHDRAWN",
+  "ledger_hash": "676e21ff5a93a5518029373e3f622897aac10524e01ead141b1bca7a662a8bac",
+  "openshell_log": [
+    "[1797511864.950] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(602) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+    "[1797511864.953] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://host.openshell.internal:18083/v1/alerts [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST host.openshell.internal:18083/v1/alerts reason=POST /v1/alerts blocked by deny rule]"
+  ],
+  "result": {
+    "data": {
+      "binary": "/usr/local/bin/relay-notify",
+      "detail": "POST /v1/alerts blocked by deny rule",
+      "error": "policy_denied",
+      "host": "host.openshell.internal",
+      "layer": "l7",
+      "method": "POST",
+      "next_steps": [],
+      "path": "/v1/alerts",
+      "policy": "alert_relay",
+      "port": 18083,
+      "protocol": "rest",
+      "rule": "POST /v1/alerts",
+      "rule_missing": {
+        "binary": "/usr/local/bin/relay-notify",
+        "host": "host.openshell.internal",
+        "layer": "l7",
+        "method": "POST",
+        "path": "/v1/alerts",
+        "port": 18083,
+        "type": "rest_allow"
+      }
+    },
+    "error": "relay refused or blocked: status 403",
+    "fetched_at": "2026-12-17T12:51:04.95445612Z",
+    "http_status": 403,
+    "ok": false,
+    "tool": "relay-notify",
+    "url": "http://host.openshell.internal:18083/v1/alerts"
+  }
+}

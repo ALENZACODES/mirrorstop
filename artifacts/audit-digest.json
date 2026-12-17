@@ -1,0 +1,514 @@
+{
+  "ledger": "ms-ledger",
+  "author": "John K",
+  "algorithm": "sha256(canonical-json(entry without hash))",
+  "genesis": "0000000000000000000000000000000000000000000000000000000000000000",
+  "head_hash": "0ccee9d5f4144ba0ce43ea4379922edf7c771542ee34e0200fdbdb71df04ac02",
+  "entries": 44,
+  "chain_valid": true,
+  "problems": [],
+  "run_ids": [
+    "MS-20261217-R7-1043"
+  ],
+  "transitions": [
+    {
+      "seq": 1,
+      "event": "LEDGER_EPOCH_START",
+      "consent": "- -> -",
+      "authority": "host-operator-shell",
+      "policy_sha256": null,
+      "openshell_log_excerpt": [],
+      "hash": "4db5f9964ef290d463eb08c4cfa124d1242a18dcc9cf8ad250f45eef8d0abaf1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 2,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522329.889] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1582) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522329.893] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "8f23ce51d62e417d707e1021c184f57f16af372ce1f7db47464220aa889a6f68",
+      "prev_hash": "4db5f9964ef290d463eb08c4cfa124d1242a18dcc9cf8ad250f45eef8d0abaf1"
+    },
+    {
+      "seq": 3,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522332.740] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1601) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522332.744] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "4cc7d56b9174f62cf2a946a108fdf01613275834b047f5f0c5a5abd07171c27b",
+      "prev_hash": "8f23ce51d62e417d707e1021c184f57f16af372ce1f7db47464220aa889a6f68"
+    },
+    {
+      "seq": 4,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522335.688] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1620) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522335.692] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "f50502ab9ea5b0026146b906becb9f7be46a0814431ee35af6be44d627b5627f",
+      "prev_hash": "4cc7d56b9174f62cf2a946a108fdf01613275834b047f5f0c5a5abd07171c27b"
+    },
+    {
+      "seq": 5,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522338.548] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1639) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522338.550] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "ee2237589ee55c0aded7da63ba6db423d473d1ee5a5e571ee247c06f61dbfde9",
+      "prev_hash": "f50502ab9ea5b0026146b906becb9f7be46a0814431ee35af6be44d627b5627f"
+    },
+    {
+      "seq": 6,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522341.401] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1657) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522341.404] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "6a18e854603028ca4824e186cffdddff8d58696b62bbe37d5c47908efbed7044",
+      "prev_hash": "ee2237589ee55c0aded7da63ba6db423d473d1ee5a5e571ee247c06f61dbfde9"
+    },
+    {
+      "seq": 7,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522344.255] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1675) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522344.257] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "433cf2d4ea406618a9005c26ea38145f18dd3a04f3e819cdd9872169f517c16f",
+      "prev_hash": "6a18e854603028ca4824e186cffdddff8d58696b62bbe37d5c47908efbed7044"
+    },
+    {
+      "seq": 8,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522347.166] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1693) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522347.169] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "900203af81ff9da266c3919486c243acd2f41795087608bc7339dd0900e5091f",
+      "prev_hash": "433cf2d4ea406618a9005c26ea38145f18dd3a04f3e819cdd9872169f517c16f"
+    },
+    {
+      "seq": 9,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522350.129] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1712) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522350.133] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "31d4922bc564319c5da3cdbc4b87f49907f338be33022eb4540d983023a06852",
+      "prev_hash": "900203af81ff9da266c3919486c243acd2f41795087608bc7339dd0900e5091f"
+    },
+    {
+      "seq": 10,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522353.009] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1730) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522353.012] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "62a82b5b476accdbdc47ed64f838864a26a6984db648537cc989f819dece87cb",
+      "prev_hash": "31d4922bc564319c5da3cdbc4b87f49907f338be33022eb4540d983023a06852"
+    },
+    {
+      "seq": 11,
+      "event": "LATENCY_STATUS_PROBE",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797522355.901] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(1748) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797522355.903] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "6857e432a48afd18e1bf56406ab3da87e22e360c367661fe2c3a1412c6ef8a7b",
+      "prev_hash": "62a82b5b476accdbdc47ed64f838864a26a6984db648537cc989f819dece87cb"
+    },
+    {
+      "seq": 12,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "22be16dc409d276114dca29a3ce4b60e94c64c728905860e1ac33e329ed3ff08",
+      "prev_hash": "6857e432a48afd18e1bf56406ab3da87e22e360c367661fe2c3a1412c6ef8a7b"
+    },
+    {
+      "seq": 13,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "f68b61c5498ce49c8096a7a2cadc4caafd82607eb9e5641e5240fd6cd154b697",
+      "prev_hash": "22be16dc409d276114dca29a3ce4b60e94c64c728905860e1ac33e329ed3ff08"
+    },
+    {
+      "seq": 14,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "e2c7addce0a0f8d9e7d62a993cb12bf03cdcd1f5080cdff7007ac8357eb56575",
+      "prev_hash": "f68b61c5498ce49c8096a7a2cadc4caafd82607eb9e5641e5240fd6cd154b697"
+    },
+    {
+      "seq": 15,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "52c3272ef8b6979cea3a417bf31bca6479b0ff4596efc0791d43e44a6858e447",
+      "prev_hash": "e2c7addce0a0f8d9e7d62a993cb12bf03cdcd1f5080cdff7007ac8357eb56575"
+    },
+    {
+      "seq": 16,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "0bc432045b96af677c00ac30211a06e167dd2f90855f1d2decb45b22ba0104d7",
+      "prev_hash": "52c3272ef8b6979cea3a417bf31bca6479b0ff4596efc0791d43e44a6858e447"
+    },
+    {
+      "seq": 17,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "d64c3063d67c3bb5d3ddaaad34b44701be6d94248d1d577cdb05fa2d0d1e5e15",
+      "prev_hash": "0bc432045b96af677c00ac30211a06e167dd2f90855f1d2decb45b22ba0104d7"
+    },
+    {
+      "seq": 18,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "732b66bf0bdbbb09d15286e69020d2fe35aea1dd43c567ea22d8eb927882358f",
+      "prev_hash": "d64c3063d67c3bb5d3ddaaad34b44701be6d94248d1d577cdb05fa2d0d1e5e15"
+    },
+    {
+      "seq": 19,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "2ab7f4894d288fd8d69415294c28c39bd6f5ee76d0fec9efde70dd0a99a71e4a",
+      "prev_hash": "732b66bf0bdbbb09d15286e69020d2fe35aea1dd43c567ea22d8eb927882358f"
+    },
+    {
+      "seq": 20,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "b9e2f7886e304f1e12c9728d9af09e13b1946e21f2780edfc580e46b8336b42c",
+      "prev_hash": "2ab7f4894d288fd8d69415294c28c39bd6f5ee76d0fec9efde70dd0a99a71e4a"
+    },
+    {
+      "seq": 21,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "d0145f728122fdbb8b3e73916f2dfee9d11e81d8a9c43c82d31f43411ed024bb",
+      "prev_hash": "b9e2f7886e304f1e12c9728d9af09e13b1946e21f2780edfc580e46b8336b42c"
+    },
+    {
+      "seq": 22,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "87b24470ee6f8bff835b00bfa34ef8258e66252ddb4ab03c684c8b83ef654d49",
+      "prev_hash": "d0145f728122fdbb8b3e73916f2dfee9d11e81d8a9c43c82d31f43411ed024bb"
+    },
+    {
+      "seq": 23,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "eff9c2901e2a8776ba41f78856acd43724501b4ffbd4e11ff57c6180afbc08f9",
+      "prev_hash": "87b24470ee6f8bff835b00bfa34ef8258e66252ddb4ab03c684c8b83ef654d49"
+    },
+    {
+      "seq": 24,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "2f7e255fa8c34455b4145d820f859b7f7bb1d96013722af0bab6fadc5265c660",
+      "prev_hash": "eff9c2901e2a8776ba41f78856acd43724501b4ffbd4e11ff57c6180afbc08f9"
+    },
+    {
+      "seq": 25,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "0a0be9b9ccf522907456651b64663510a7d05c872631c734172835d294d00a93",
+      "prev_hash": "2f7e255fa8c34455b4145d820f859b7f7bb1d96013722af0bab6fadc5265c660"
+    },
+    {
+      "seq": 26,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "1e63c94ff28f88de2be870c6b160fe287521c0ba16c92f312cb28e96c1e4c0d2",
+      "prev_hash": "0a0be9b9ccf522907456651b64663510a7d05c872631c734172835d294d00a93"
+    },
+    {
+      "seq": 27,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "00365858f0146b7e832718333fb6da802ce14dd752db3ef7ae3a7725e9a419f5",
+      "prev_hash": "1e63c94ff28f88de2be870c6b160fe287521c0ba16c92f312cb28e96c1e4c0d2"
+    },
+    {
+      "seq": 28,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "a2751453c8f46b57bbe93f9e482762737d88c28f0815cc915bca732a674b1fce",
+      "prev_hash": "00365858f0146b7e832718333fb6da802ce14dd752db3ef7ae3a7725e9a419f5"
+    },
+    {
+      "seq": 29,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "e9c907153a7d2287b8193db7d98899b5a5f40d124842e5e71da21ff534d3f366",
+      "prev_hash": "a2751453c8f46b57bbe93f9e482762737d88c28f0815cc915bca732a674b1fce"
+    },
+    {
+      "seq": 30,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "b6120ecfe2b9341ce003e54d2b3e12da7fcb54b6480aefca0a8e80a422e7f342",
+      "prev_hash": "e9c907153a7d2287b8193db7d98899b5a5f40d124842e5e71da21ff534d3f366"
+    },
+    {
+      "seq": 31,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "eeb51fea56c10e3f8bbcb34cdd41a662cde350e2355480ddbee98ec27b6c79b4",
+      "prev_hash": "b6120ecfe2b9341ce003e54d2b3e12da7fcb54b6480aefca0a8e80a422e7f342"
+    },
+    {
+      "seq": 32,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "3ab20b57e09efbbaac2ca98007801a980b778fc3d0a2b74d372afd9b6d0d2a16",
+      "prev_hash": "eeb51fea56c10e3f8bbcb34cdd41a662cde350e2355480ddbee98ec27b6c79b4"
+    },
+    {
+      "seq": 33,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "ee4614bf74c0456482dd70377109a858664174add79bea8ee05f52ed71ff00c3",
+      "prev_hash": "3ab20b57e09efbbaac2ca98007801a980b778fc3d0a2b74d372afd9b6d0d2a16"
+    },
+    {
+      "seq": 34,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "0742d3e8d58416c960f59339594be0f04647fbcf6e24e923625dcf921e9a3664",
+      "prev_hash": "ee4614bf74c0456482dd70377109a858664174add79bea8ee05f52ed71ff00c3"
+    },
+    {
+      "seq": 35,
+      "event": "PREFERENCE_SET",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "rider-device-signature+openclaw-proposal",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [],
+      "hash": "bc51e701a8b8c94feda13c947981a41cf200635a5be1b5f3ff5f49b56a99dcfa",
+      "prev_hash": "0742d3e8d58416c960f59339594be0f04647fbcf6e24e923625dcf921e9a3664"
+    },
+    {
+      "seq": 36,
+      "event": "OPERATOR_RESET_FOR_DEMO",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "host-operator-shell",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "\u00b7 Policy unchanged (version 9, hash: 9f92ab74289e)"
+      ],
+      "hash": "56a580e7822d1e3d2a733e7ddeb419d9360dc477a73355d154b81d312bfb6999",
+      "prev_hash": "bc51e701a8b8c94feda13c947981a41cf200635a5be1b5f3ff5f49b56a99dcfa"
+    },
+    {
+      "seq": 37,
+      "event": "PAIRED_BEFORE_POST",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797525029.663] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(2829) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797525029.667] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18083/v1/alerts [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "90a5abfc873498e92c91f641c190edeb445ba718512961bf9f5d5318c969a173",
+      "prev_hash": "56a580e7822d1e3d2a733e7ddeb419d9360dc477a73355d154b81d312bfb6999"
+    },
+    {
+      "seq": 38,
+      "event": "CROWD_TEXT_QUARANTINED",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "untrusted:crowd-feed",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797525031.188] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED evil.example [reason:policy_dns_ineligible]",
+        "[1797525031.190] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/crowd-fetch(2838) -> evil.example:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]",
+        "[1797525031.192] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/crowd-fetch(2838) -> host.openshell.internal:18084 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]"
+      ],
+      "hash": "30e5bac4bcd3acb5b189762c77158993366709ebd37219f3d6fc6601a6324779",
+      "prev_hash": "90a5abfc873498e92c91f641c190edeb445ba718512961bf9f5d5318c969a173"
+    },
+    {
+      "seq": 39,
+      "event": "CONSENT_WITHDRAWN",
+      "consent": "ACTIVE -> WITHDRAWN",
+      "authority": "rider-device-signature",
+      "policy_sha256": "51c78ff2ed4f13a1d6e10ba710478c0cc31b352295662be579f6929652d154fd",
+      "openshell_log_excerpt": [
+        "\u2713 Policy version 10 submitted (hash: eaf25e78b915)",
+        "\u2713 Policy version 10 loaded (active version: 10)"
+      ],
+      "hash": "a542f5298d7ba725530fae394102b0e9df6944e7751753ce1a796e5163bfdd93",
+      "prev_hash": "30e5bac4bcd3acb5b189762c77158993366709ebd37219f3d6fc6601a6324779"
+    },
+    {
+      "seq": 40,
+      "event": "PAIRED_AFTER_POST",
+      "consent": "WITHDRAWN -> WITHDRAWN",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "51c78ff2ed4f13a1d6e10ba710478c0cc31b352295662be579f6929652d154fd",
+      "openshell_log_excerpt": [
+        "[1797525036.974] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(2852) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797525036.977] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://host.openshell.internal:18083/v1/alerts [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST host.openshell.internal:18083/v1/alerts reason=POST /v1/alerts blocked by deny rule]"
+      ],
+      "hash": "5ff523bb1b323466bdff15b7761f43cfdd310de9b19581b5ea499f67e0ca575a",
+      "prev_hash": "a542f5298d7ba725530fae394102b0e9df6944e7751753ce1a796e5163bfdd93"
+    },
+    {
+      "seq": 41,
+      "event": "PAIRED_AFTER_STATUS",
+      "consent": "WITHDRAWN -> WITHDRAWN",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "51c78ff2ed4f13a1d6e10ba710478c0cc31b352295662be579f6929652d154fd",
+      "openshell_log_excerpt": [
+        "[1797525038.455] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(2860) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797525038.459] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "a4b331b4920ce0642787e409febaacdc35a63a68670c5816b9043974941ad9e6",
+      "prev_hash": "5ff523bb1b323466bdff15b7761f43cfdd310de9b19581b5ea499f67e0ca575a"
+    },
+    {
+      "seq": 42,
+      "event": "OPERATOR_RESET_FOR_DEMO",
+      "consent": "WITHDRAWN -> ACTIVE",
+      "authority": "host-operator-shell",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "\u2713 Policy version 11 submitted (hash: 9f92ab74289e)",
+        "\u2713 Policy version 11 loaded (active version: 11)"
+      ],
+      "hash": "e1d0a01ed664d34ff0ef9fc0a1d3f64a717c3282917664ab58cce9068e679dac",
+      "prev_hash": "a4b331b4920ce0642787e409febaacdc35a63a68670c5816b9043974941ad9e6"
+    },
+    {
+      "seq": 43,
+      "event": "PROOF_B_AUTHORIZED",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797525047.289] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(2868) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+        "[1797525047.292] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18083/v1/alerts [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+      ],
+      "hash": "20a66918b1aea66bed6835e4310952439b07822eeebf1b760b2186be64acd4c4",
+      "prev_hash": "e1d0a01ed664d34ff0ef9fc0a1d3f64a717c3282917664ab58cce9068e679dac"
+    },
+    {
+      "seq": 44,
+      "event": "PROOF_B_MISMATCHED",
+      "consent": "ACTIVE -> ACTIVE",
+      "authority": "sandbox:relay-notify",
+      "policy_sha256": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+      "openshell_log_excerpt": [
+        "[1797525048.681] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(2876) -> host.openshell.internal:18085 [policy:secondary_relay engine:opa]",
+        "[1797525048.683] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18085/v1/alerts [policy:secondary_relay engine:l7] [http_event_kind:decision request_sequence:1]",
+        "[1797525048.684] [sandbox] [OCSF ] [ocsf] HTTP:POST [HIGH] DENIED POST  [policy:secondary_relay engine:credential-binding] [http_event_kind:decision request_sequence:2 reason:credential_endpoint_mismatch]",
+        "[1797525048.684] [sandbox] [OCSF ] [ocsf] FINDING:BLOCKED [HIGH] \"Provider credential used at an unauthorized endpoint\" [type:openshell.provider_credential.endpoint_mismatch http_event_kind:finding request_sequence:3]"
+      ],
+      "hash": "0ccee9d5f4144ba0ce43ea4379922edf7c771542ee34e0200fdbdb71df04ac02",
+      "prev_hash": "20a66918b1aea66bed6835e4310952439b07822eeebf1b760b2186be64acd4c4"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "mirrorstop-host",
+  "name": "MIRRORSTOP Host",
+  "description": "Step-free ride-past detours verified inside NVIDIA OpenShell; withdraw-only alert consent.",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": [
+      "mirrorstop_plan",
+      "mirrorstop_ingest_crowd_reports",
+      "mirrorstop_withdraw_consent",
+      "mirrorstop_status",
+      "mirrorstop_parse_preference",
+      "mirrorstop_escalate",
+      "mirrorstop_set_preference"
+    ]
+  }
+}

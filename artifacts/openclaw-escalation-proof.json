@@ -1,0 +1,195 @@
+{
+  "run_id": "MS-20261217-R7-1043",
+  "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "command": "openclaw agent --local --model nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "started_at": "2026-12-17T10:45:57-0500",
+  "baseline_150m": {
+    "max_outdoor_m": 150,
+    "outcome": "SURFACE_FALLBACK",
+    "reason": "dual_platform_lift_outage",
+    "surface_outdoor_m": 125,
+    "surface_stop": "DAVISVILLE_SURFACE"
+  },
+  "case_a": {
+    "rider_message": "I can only do about a tenth of a kilometre outdoors in this cold.",
+    "deterministic_parse": {
+      "escalate_to": "openclaw+nvidia-nemotron",
+      "field": "max_outdoor_m",
+      "parser": "deterministic_numeric_unit",
+      "reason": "outdoor_limit_mentioned_without_explicit_number_and_unit",
+      "status": "PARSE_UNKNOWN"
+    },
+    "escalation_id": "69a79d0902e8",
+    "turn1": {
+      "exit_code": 0,
+      "elapsed_s": 30.16,
+      "agent_text": "The rider's message \"I can only do about a tenth of a kilometre outdoors in this cold\" implies **100 metres** (0.1 km = 100 m).\n\nI called `mirrorstop_escalate` with:\n- **action**: `confirm`\n- **proposed_max_outdoor_m**: `100`\n- **question**: *\"Do you confirm 100 metres as your maximum outdoor distance?\"*\n- **escalation_id**: `69a79d0902e8`\n\n**Result**: The system returned status `AWAITING_RIDER_CONFIRMATION` with a new `confirmation_id` of `ed47908b83e5`. The rider must confirm this on their signed device channel.\n\n**Question asked the rider**: *\"Do you confirm 100 metres as your maximum outdoor distance?\"*",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "session_id": "ms-r6-escA1-1797522358-0",
+      "tool_calls": [
+        {
+          "ts": 1797522383.963,
+          "tool": "mirrorstop_escalate",
+          "params": {
+            "escalation_id": "69a79d0902e8",
+            "action": "confirm",
+            "question": "Do you confirm 100 metres as your maximum outdoor distance?",
+            "proposed_max_outdoor_m": 100
+          },
+          "ok": true,
+          "ms": 121,
+          "summary": {
+            "status": "AWAITING_RIDER_CONFIRMATION",
+            "confirmation_id": "ed47908b83e5"
+          }
+        }
+      ],
+      "attempt": 1
+    },
+    "confirmation_id": "ed47908b83e5",
+    "question_to_rider": "Do you confirm 100 metres as your maximum outdoor distance?",
+    "proposed_max_outdoor_m": 100,
+    "rider_signed_reply": "Yes, 100 metres is right.",
+    "turn2": {
+      "exit_code": 0,
+      "elapsed_s": 38.84,
+      "agent_text": "**Preference set:** max_outdoor_m confirmed at 100 m (from 150 m default).\n\n**Route plan (scenario=surface):**\n- **Outcome:** NO_VERIFIED_ROUTE\n- **Reason:** `dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit`\n- **Surface outdoor walk:** 125 m (exceeds the rider's 100 m limit)\n- **Exit platform:** NB (northbound)\n- **Lifts relied on:** none (both Davisville platform elevators out)\n- **Turnback/turnback station:** none\n- **ETA:** 0 sec (no viable route)\n- **commit_deadline_sec:** 0 (Last Chance to Change Your Mind already expired)\n\n**Summary:** With both Davisville platform elevators out and the required surface outdoor walk of 125 m exceeding the rider's confirmed limit of 100 m, the solver finds no verified route. The rider would need to walk 125 m outdoors to reach a surface stop, which is 25 m beyond their declared maximum.",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "session_id": "ms-r6-escA2-1797522389-0",
+      "tool_calls": [
+        {
+          "ts": 1797522410.259,
+          "tool": "mirrorstop_set_preference",
+          "params": {
+            "max_outdoor_m": 100,
+            "confirmation_id": "ed47908b83e5"
+          },
+          "ok": true,
+          "ms": 113,
+          "summary": {
+            "max_outdoor_m": 100
+          }
+        },
+        {
+          "ts": 1797522417.269,
+          "tool": "mirrorstop_plan",
+          "params": {
+            "scenario": "surface"
+          },
+          "ok": true,
+          "ms": 1725,
+          "summary": {
+            "outcome": "NO_VERIFIED_ROUTE",
+            "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+            "commit_deadline_sec": 0,
+            "max_outdoor_m": 100
+          }
+        }
+      ],
+      "attempt": 1
+    },
+    "before": {
+      "max_outdoor_m": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "reason": "dual_platform_lift_outage",
+      "surface_outdoor_m": 125,
+      "surface_stop": "DAVISVILLE_SURFACE"
+    },
+    "after": {
+      "max_outdoor_m": 100,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+      "surface_outdoor_m": 125,
+      "surface_stop": null
+    }
+  },
+  "flip": {
+    "before": "SURFACE_FALLBACK @ max_outdoor_m=150",
+    "after": "NO_VERIFIED_ROUTE @ max_outdoor_m=100",
+    "surface_outdoor_m": 125,
+    "reason_after": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit"
+  },
+  "case_b": {
+    "rider_message": "I can't go far outdoors.",
+    "deterministic_parse": {
+      "escalate_to": "openclaw+nvidia-nemotron",
+      "field": "max_outdoor_m",
+      "parser": "deterministic_numeric_unit",
+      "reason": "outdoor_limit_mentioned_without_explicit_number_and_unit",
+      "status": "PARSE_UNKNOWN"
+    },
+    "escalation_id": "096557f5fceb",
+    "turn": {
+      "exit_code": 0,
+      "elapsed_s": 83.62,
+      "agent_text": "The rider's message \"I can't go far outdoors.\" does not imply a specific number of metres\u2014\"far\" is relative, not a quantifiable distance. Following the rule for PARSE_UNKNOWN, I've called `mirrorstop_escalate` with **action: clarify**.\n\n**Question asked the rider:**  \n*\"Can you specify a maximum outdoor distance in metres that you can manage? For example, '50 m' or '100 m'.\"*",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "session_id": "ms-r6-escB-1797522429-0",
+      "tool_calls": [
+        {
+          "ts": 1797522510.515,
+          "tool": "mirrorstop_escalate",
+          "params": {
+            "escalation_id": "096557f5fceb",
+            "action": "clarify",
+            "question": "Can you specify a maximum outdoor distance in metres that you can manage? For example, '50 m' or '100 m'."
+          },
+          "ok": true,
+          "ms": 109,
+          "summary": {
+            "status": "CLARIFICATION_REQUESTED"
+          }
+        }
+      ],
+      "attempt": 1
+    },
+    "max_outdoor_m_before": 150,
+    "max_outdoor_m_after": 150,
+    "set_preference_called": false,
+    "escalate_actions": [
+      "clarify"
+    ]
+  },
+  "case_c_deterministic_control": {
+    "rider_message": "Please keep me to 80 m outdoors.",
+    "deterministic_parse": {
+      "field": "max_outdoor_m",
+      "matched": "80 m",
+      "parser": "deterministic_numeric_unit",
+      "status": "PARSED",
+      "value": 80
+    },
+    "mismatched_value_attempt": {
+      "current": {
+        "max_outdoor_m": 150
+      },
+      "ok": false,
+      "reason": "value_differs_from_rider_confirmed_proposal"
+    },
+    "set": {
+      "ledger_hash": "f68b61c5498ce49c8096a7a2cadc4caafd82607eb9e5641e5240fd6cd154b697",
+      "max_outdoor_m_after": 80,
+      "max_outdoor_m_before": 150,
+      "ok": true
+    },
+    "plan": {
+      "max_outdoor_m": 80,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+      "surface_outdoor_m": 125,
+      "surface_stop": null
+    }
+  },
+  "restored_default": {
+    "max_outdoor_m": 150,
+    "outcome": "SURFACE_FALLBACK",
+    "reason": "dual_platform_lift_outage",
+    "surface_outdoor_m": 125,
+    "surface_stop": "DAVISVILLE_SURFACE"
+  },
+  "pass": true,
+  "finished_at": "2026-12-17T10:48:36-0500"
+}

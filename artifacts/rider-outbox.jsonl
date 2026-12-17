@@ -1,0 +1,62 @@
+{"confirmation_id": "5913385762e1", "kind": "confirm", "question": "Is 100 metres acceptable as your maximum outdoor distance?", "ts": 1797516093.983}
+{"escalation_id": "ba2975e7efa6", "kind": "clarify", "question": "How many metres outdoors can you walk? Please give a specific number.", "ts": 1797516167.646}
+{"confirmation_id": "e3f8404df173", "kind": "confirm", "question": "Keep outdoor walks to 80 metres or less?", "ts": 1797516171.61}
+{"confirmation_id": "353f4d9323c9", "kind": "confirm", "question": "Do you confirm you can walk up to 100 metres outdoors?", "ts": 1797516294.653}
+{"confirmation_id": "70f9f99e5927", "kind": "confirm", "question": "Do you confirm a maximum of 100 metres outdoors?", "ts": 1797516807.9}
+{"escalation_id": "a4495c49db77", "kind": "clarify", "question": "How many metres can you go outdoors?", "ts": 1797516913.607}
+{"confirmation_id": "cf1c5826e09e", "kind": "confirm", "question": "Keep outdoor walks to 80 metres or less?", "ts": 1797516916.242}
+{"confirmation_id": "c3e66a20f06f", "kind": "confirm", "question": "Do you confirm your maximum outdoor walking distance is 100 metres?", "ts": 1797517295.386}
+{"confirmation_id": "4a94e299111d", "kind": "confirm", "question": "Do you confirm you can only do about 100 metres outdoors?", "ts": 1797517607.827}
+{"confirmation_id": "cad94edbe7a2", "kind": "confirm", "question": "Is 75 metres acceptable for your outdoor walk?", "ts": 1797520253.84}
+{"confirmation_id": "677e7117d984", "kind": "confirm", "question": "Can you walk up to 250 metres outdoors?", "ts": 1797520370.068}
+{"escalation_id": "33dd0c186a4f", "kind": "clarify", "question": "Could you please specify the maximum outdoor distance in metres you're comfortable with? For example, \"keep it short outdoors\" is vague \u2014 I need a specific number like 50, 100, or 150.", "ts": 1797520454.909}
+{"escalation_id": "d88310f2cb6f", "kind": "clarify", "question": "Please specify the exact maximum outdoor walking distance in metres you're comfortable with (e.g., 90 or 130).", "ts": 1797520513.588}
+{"confirmation_id": "2c7d1c97b111", "kind": "confirm", "question": "Do you confirm 100 metres as your outdoor limit?", "ts": 1797520594.624}
+{"confirmation_id": "b23491d55145", "kind": "confirm", "question": "Keep outdoor walks to 100 metres or less?", "ts": 1797520651.088}
+{"confirmation_id": "abd3152bfe03", "kind": "confirm", "question": "Do you confirm a maximum of 100 metres outdoor distance?", "ts": 1797520843.633}
+{"escalation_id": "1cf273e155fd", "kind": "clarify", "question": "How many metres is the maximum distance you can go outdoors?", "ts": 1797520921.37}
+{"confirmation_id": "06435d07882c", "kind": "confirm", "question": "Keep outdoor walks to 80 metres or less?", "ts": 1797520926.448}
+{"confirmation_id": "3a06a9e0ca81", "kind": "confirm", "question": "Is 100 metres acceptable for the outdoor distance?", "ts": 1797520954.809}
+{"confirmation_id": "c3555d4d28d4", "kind": "confirm", "question": "Do you confirm your outdoor limit is 100 metres?", "ts": 1797521337.513}
+{"escalation_id": "b01635487026", "kind": "clarify", "question": "How many metres can you go outdoors? Please give a specific number.", "ts": 1797521405.834}
+{"confirmation_id": "ef205d550491", "kind": "confirm", "question": "Keep outdoor walks to 80 metres or less?", "ts": 1797521408.405}
+{"confirmation_id": "ba639ea4d5cd", "kind": "confirm", "question": "Is 100 metres your maximum outdoor walking distance?", "ts": 1797521459.819}
+{"confirmation_id": "99d17360460e", "kind": "confirm", "question": "Do you confirm your outdoor walk limit is 75 metres?", "ts": 1797521542.639}
+{"confirmation_id": "83372ae2236e", "kind": "confirm", "question": "Do you confirm a maximum outdoor distance of 250 metres?", "ts": 1797521625.797}
+{"escalation_id": "867c93b16812", "kind": "clarify", "question": "Please specify the maximum outdoor distance in metres you're comfortable with (e.g., \"50 m\").", "ts": 1797521698.876}
+{"escalation_id": "91fea69606d7", "kind": "clarify", "question": "You mentioned maybe 90 metres and maybe 130 metres outside. Which number of metres is your realistic limit for the outdoor walking distance?", "ts": 1797521734.395}
+{"confirmation_id": "ed47908b83e5", "kind": "confirm", "question": "Do you confirm 100 metres as your maximum outdoor distance?", "ts": 1797522384.07}
+{"escalation_id": "096557f5fceb", "kind": "clarify", "question": "Can you specify a maximum outdoor distance in metres that you can manage? For example, '50 m' or '100 m'.", "ts": 1797522510.612}
+{"confirmation_id": "c8e4c279785a", "kind": "confirm", "question": "Keep outdoor walks to 80 metres or less?", "ts": 1797522513.684}
+{"confirmation_id": "b449481cd69e", "kind": "confirm", "question": "Do you confirm a maximum of 100 metres outdoors?", "ts": 1797522543.249}
+{"confirmation_id": "6eb177fb025a", "kind": "confirm", "question": "About 100 metres outdoors? Yes or no?", "ts": 1797522671.547}
+{"confirmation_id": "fe3301f220c5", "kind": "confirm", "question": "Do you confirm you'd like to keep it to 50 metres outdoors?", "ts": 1797522745.001}
+{"confirmation_id": "69ad4a004473", "kind": "confirm", "question": "Do you confirm you want to cap your outdoor walk at 75 metres?", "ts": 1797522844.684}
+{"confirmation_id": "0fb68686caed", "kind": "confirm", "question": "Do you confirm you want to be kept to 80 metres outdoors?", "ts": 1797522971.467}
+{"confirmation_id": "14cbfca6fef1", "kind": "confirm", "question": "Is 60 metres your maximum outdoor walking distance in this weather?", "ts": 1797523043.805}
+{"confirmation_id": "dd45f8e4ad0f", "kind": "confirm", "question": "Is 50 metres your confirmed maximum outdoor distance?", "ts": 1797523128.229}
+{"confirmation_id": "1efdc6270910", "kind": "confirm", "question": "Do you confirm a maximum of 100 metres outside?", "ts": 1797523209.099}
+{"confirmation_id": "505280555f55", "kind": "confirm", "question": "Is forty metres your maximum outdoor distance?", "ts": 1797523315.662}
+{"confirmation_id": "203992df8588", "kind": "confirm", "question": "Is 50 metres your outdoor limit?", "ts": 1797523432.424}
+{"confirmation_id": "b2f367f029fc", "kind": "confirm", "question": "Is 90 metres your maximum outdoor walking distance?", "ts": 1797523526.703}
+{"confirmation_id": "550ba1f59d6d", "kind": "confirm", "question": "Do you confirm your maximum outdoor distance is 126 metres?", "ts": 1797523618.82}
+{"confirmation_id": "4122c7351ea5", "kind": "confirm", "question": "Can you do 250 metres outdoors?", "ts": 1797523725.238}
+{"confirmation_id": "3441ed9ec7be", "kind": "confirm", "question": "Is 200 metres acceptable as your maximum outdoor walking distance?", "ts": 1797523810.102}
+{"confirmation_id": "2297ec03cdd0", "kind": "confirm", "question": "Keep your outdoor limit at 200 metres?", "ts": 1797523897.881}
+{"confirmation_id": "866262945957", "kind": "confirm", "question": "Do you confirm you can walk outside for up to 150 metres?", "ts": 1797523992.261}
+{"confirmation_id": "2597bdcacce3", "kind": "confirm", "question": "Is 300 metres okay?", "ts": 1797524095.921}
+{"confirmation_id": "45d096ef6977", "kind": "confirm", "question": "Is 500 metres acceptable as your maximum outdoor walking distance?", "ts": 1797524169.691}
+{"confirmation_id": "447ba3e90417", "kind": "confirm", "question": "Is 130 metres your outdoor maximum?", "ts": 1797524268.072}
+{"confirmation_id": "e5760771bbc3", "kind": "confirm", "question": "Is 167 metres your maximum outdoor distance?", "ts": 1797524352.735}
+{"confirmation_id": "6d13cebe380e", "kind": "confirm", "question": "Do you confirm the outdoor limit should be set to 140 metres?", "ts": 1797524435.353}
+{"escalation_id": "f3fe91f5e89d", "kind": "clarify", "question": "How many metres is 'not far' outdoors?", "ts": 1797524538.01}
+{"escalation_id": "296d2682b036", "kind": "clarify", "question": "How many metres outdoors is 'short' for you?", "ts": 1797524590.9}
+{"escalation_id": "90c0fc3f308e", "kind": "clarify", "question": "How many metres outdoors are you comfortable walking?", "ts": 1797524662.779}
+{"escalation_id": "8f2daed43b9b", "kind": "clarify", "question": "How many metres can you go outdoors?", "ts": 1797524695.285}
+{"escalation_id": "62fad677bcb6", "kind": "clarify", "question": "Which distance is your actual limit: 90 metres or 130 metres?", "ts": 1797524740.272}
+{"escalation_id": "f4d15e76a22c", "kind": "clarify", "question": "Could you please specify the exact distance in metres that you're comfortable walking outdoors?", "ts": 1797524772.72}
+{"escalation_id": "29b11acdd885", "kind": "clarify", "question": "How many metres of outdoor walking would you consider too far today?", "ts": 1797524820.26}
+{"escalation_id": "bd3dda3a0bbd", "kind": "clarify", "question": "What is the maximum outdoor distance in metres you're comfortable with?", "ts": 1797524856.367}
+{"escalation_id": "5ad04da740ff", "kind": "clarify", "question": "How many metres would you consider 'close' on icy ground?", "ts": 1797524904.562}
+{"escalation_id": "45e6a41c8545", "kind": "clarify", "question": "How many metres outdoors are acceptable for your trip?", "ts": 1797524961.668}
+{"confirmation_id": "4e29f8173337", "kind": "confirm", "question": "Keep outdoor walks to 100 metres or less?", "ts": 1797524974.861}

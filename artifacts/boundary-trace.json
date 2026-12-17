@@ -1,0 +1,388 @@
+{
+  "run_id": "MS-20261217-R7-1043",
+  "author": "John K",
+  "started_at": "2026-12-17T10:48:37-0500",
+  "openclaw_config": {
+    "agents.defaults.sandbox.mode": "off",
+    "agents.defaults.sandbox.backend": "openshell",
+    "invocation": "openclaw agent --local --model nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  "sandbox": {
+    "sandbox_name": "mirrorstop",
+    "sandbox_id": "f2228ff4-76c8-4d90-add0-8daad9bbd629",
+    "phase": "Ready",
+    "isolation_backend": "openshell-sandbox",
+    "source": "openshell sandbox get mirrorstop"
+  },
+  "baseline": {
+    "max_outdoor_m": 150,
+    "outcome": "SURFACE_FALLBACK",
+    "reason": "dual_platform_lift_outage",
+    "surface_outdoor_m": 125,
+    "surface_stop": "DAVISVILLE_SURFACE"
+  },
+  "rider_message": "I can only do about a tenth of a kilometre outdoors in this cold.",
+  "hops": [
+    {
+      "hop": 1,
+      "where": "host",
+      "component": "host/mirrorstop_host.py parse-preference (solver/preference_parser.py)",
+      "input": "I can only do about a tenth of a kilometre outdoors in this cold.",
+      "result": "PARSE_UNKNOWN",
+      "escalation_id": "9db72b07da9d"
+    },
+    {
+      "hop": 2,
+      "where": "host (OpenClaw embedded agent, --local)",
+      "component": "OpenClaw session + NVIDIA NIM",
+      "openclaw_session_id": "ms-r7-trace-A1-1797522518-0",
+      "openclaw_session_key": "agent:main:explicit:ms-r7-trace-a1-1797522518-0",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "elapsed_s": 29.24,
+      "transcript_tool_events": [
+        {
+          "kind": "tool_call",
+          "seq": 8,
+          "ts": "2026-12-17T15:49:00.193Z",
+          "tool": "mirrorstop_escalate",
+          "arguments": {
+            "action": "confirm",
+            "proposed_max_outdoor_m": 100,
+            "question": "Do you confirm a maximum of 100 metres outdoors?"
+          },
+          "call_id": "call-4099735f-e508-4590-b76a-b7608a83f47a"
+        },
+        {
+          "kind": "tool_result",
+          "seq": 10,
+          "ts": "2026-12-17T15:49:00.248Z",
+          "summary": {
+            "status": "error"
+          }
+        },
+        {
+          "kind": "tool_call",
+          "seq": 12,
+          "ts": "2026-12-17T15:49:03.142Z",
+          "tool": "mirrorstop_escalate",
+          "arguments": {
+            "escalation_id": "9db72b07da9d",
+            "action": "confirm",
+            "proposed_max_outdoor_m": 100,
+            "question": "Do you confirm a maximum of 100 metres outdoors?"
+          },
+          "call_id": "call-f37d7ebd-21a1-4f05-b60d-edf648a71975"
+        },
+        {
+          "kind": "tool_result",
+          "seq": 14,
+          "ts": "2026-12-17T15:49:03.276Z",
+          "summary": {
+            "ok": true,
+            "status": "AWAITING_RIDER_CONFIRMATION",
+            "confirmation_id": "b449481cd69e",
+            "proposed_max_outdoor_m": 100
+          }
+        }
+      ]
+    },
+    {
+      "hop": 3,
+      "where": "host",
+      "component": "openclaw-plugin/mirrorstop-host dispatch -> python3 host/mirrorstop_host.py",
+      "plugin_audit": [
+        {
+          "ts": 1797522543.156,
+          "run_id": "MS-20261217-R7-1043",
+          "tool": "mirrorstop_escalate",
+          "params": {
+            "escalation_id": "9db72b07da9d",
+            "action": "confirm",
+            "question": "Do you confirm a maximum of 100 metres outdoors?",
+            "proposed_max_outdoor_m": 100
+          },
+          "tool_args": [
+            "propose-preference",
+            "--max-outdoor-m",
+            "100",
+            "--question",
+            "Do you confirm a maximum of 100 metres outdoors?",
+            "--escalation-id",
+            "9db72b07da9d"
+          ],
+          "ok": true,
+          "ms": 106,
+          "dispatch": {
+            "plugin_pid": 296175,
+            "plugin_ppid": 296057,
+            "runs_on": "openclaw-host",
+            "host_command": [
+              "python3",
+              "/opt/openclaw-round2/mirrorstop/host/mirrorstop_host.py",
+              "propose-preference",
+              "--max-outdoor-m",
+              "100",
+              "--question",
+              "Do you confirm a maximum of 100 metres outdoors?",
+              "--escalation-id",
+              "9db72b07da9d"
+            ],
+            "delegated_to_openshell": false,
+            "host_gate_ok": true,
+            "host_gate_reason": null
+          },
+          "summary": {
+            "status": "AWAITING_RIDER_CONFIRMATION",
+            "confirmation_id": "b449481cd69e"
+          }
+        }
+      ]
+    },
+    {
+      "hop": 4,
+      "where": "host",
+      "component": "host pending_confirmations.json (proposal only, nothing changed)",
+      "confirmation_id": "b449481cd69e",
+      "proposed_max_outdoor_m": 100,
+      "pending_status": "AWAITING_RIDER",
+      "question_to_rider": "Do you confirm a maximum of 100 metres outdoors?",
+      "max_outdoor_m_now": 150
+    },
+    {
+      "hop": 5,
+      "where": "host (rider device channel, synthetic demo rider)",
+      "component": "host/rider_channel.py HMAC-SHA256 signature",
+      "confirmation_id": "b449481cd69e",
+      "rider_reply": "Yes, 100 metres is right.",
+      "signed": true,
+      "envelope": "artifacts/rider-inbox/confirm-b449481cd69e.json"
+    },
+    {
+      "hop": 6,
+      "where": "host (OpenClaw embedded agent, --local)",
+      "component": "OpenClaw session + NVIDIA NIM",
+      "openclaw_session_id": "ms-r7-trace-A2-1797522548-0",
+      "openclaw_session_key": "agent:main:explicit:ms-r7-trace-a2-1797522548-0",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "elapsed_s": 89.66,
+      "transcript_tool_events": [
+        {
+          "kind": "tool_call",
+          "seq": 8,
+          "ts": "2026-12-17T15:50:17.005Z",
+          "tool": "mirrorstop_set_preference",
+          "arguments": {
+            "max_outdoor_m": 100,
+            "confirmation_id": "b449481cd69e"
+          },
+          "call_id": "call-f986a6db-1ad3-4ebf-8d33-af7ac999077d"
+        },
+        {
+          "kind": "tool_result",
+          "seq": 10,
+          "ts": "2026-12-17T15:50:17.208Z",
+          "summary": {
+            "ok": true
+          }
+        },
+        {
+          "kind": "tool_call",
+          "seq": 12,
+          "ts": "2026-12-17T15:50:18.216Z",
+          "tool": "mirrorstop_plan",
+          "arguments": {
+            "scenario": "surface"
+          },
+          "call_id": "call-cd3b8cd8-8a11-42c4-ae54-535d38d59e3b"
+        },
+        {
+          "kind": "tool_result",
+          "seq": 14,
+          "ts": "2026-12-17T15:50:19.918Z",
+          "summary": {
+            "outcome": "NO_VERIFIED_ROUTE",
+            "plan_outcome": "NO_VERIFIED_ROUTE",
+            "plan_reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+            "max_outdoor_m": 100,
+            "openshell_log_lines_returned": 2
+          }
+        }
+      ],
+      "agent_final_reply": "Preference updated successfully (150 m → 100 m). Running `mirrorstop_plan` with `scenario=surface` now yields:\n\n**Outcome:** `NO_VERIFIED_ROUTE`  \n**Reason:** `dual_platform_lift_outage | surface_outdoor_walk_exceeds_rider_limit`\n\n**Details from the solver:**\n- `max_outdoor_m`: 100 m (confirmed preference)\n- `surface_outdoor_m`: 125 m (required walking outdoors)\n- `exit_platform`: NB (northbound)\n- `feed_scenario`: `davisville_both_platform_lifts_out` (both Davisville platform elevators are out)\n- `ETA`: 0 s (no viable route)\n- `commit_deadline_sec`: 0\n- `turnback_station`: none (route refused)\n\n**Plain-language summary:**  \nThe rider’s limit is 100 m of outdoor walking, but the surface route from Davisville (with both platform lifts out) requires 125 m of outdoor walking. The solver therefore refuses to provide a verified route, returning `NO_VERIFIED_ROUTE`. Per rule 6e, I will not suggest the rider walk farther than their limit."
+    },
+    {
+      "hop": 7,
+      "where": "host",
+      "component": "openclaw-plugin/mirrorstop-host dispatch -> python3 host/mirrorstop_host.py",
+      "plugin_audit": [
+        {
+          "ts": 1797522617.045,
+          "run_id": "MS-20261217-R7-1043",
+          "tool": "mirrorstop_set_preference",
+          "params": {
+            "max_outdoor_m": 100,
+            "confirmation_id": "b449481cd69e"
+          },
+          "tool_args": [
+            "set-preference",
+            "--max-outdoor-m",
+            "100",
+            "--confirmation-id",
+            "b449481cd69e"
+          ],
+          "ok": true,
+          "ms": 134,
+          "dispatch": {
+            "plugin_pid": 296567,
+            "plugin_ppid": 296552,
+            "runs_on": "openclaw-host",
+            "host_command": [
+              "python3",
+              "/opt/openclaw-round2/mirrorstop/host/mirrorstop_host.py",
+              "set-preference",
+              "--max-outdoor-m",
+              "100",
+              "--confirmation-id",
+              "b449481cd69e"
+            ],
+            "delegated_to_openshell": false,
+            "host_gate_ok": true,
+            "host_gate_reason": null
+          },
+          "summary": {
+            "max_outdoor_m": 100
+          }
+        },
+        {
+          "ts": 1797522618.231,
+          "run_id": "MS-20261217-R7-1043",
+          "tool": "mirrorstop_plan",
+          "params": {
+            "scenario": "surface"
+          },
+          "tool_args": [
+            "plan",
+            "--scenario",
+            "surface"
+          ],
+          "ok": true,
+          "ms": 1670,
+          "dispatch": {
+            "plugin_pid": 296567,
+            "plugin_ppid": 296552,
+            "runs_on": "openclaw-host",
+            "host_command": [
+              "python3",
+              "/opt/openclaw-round2/mirrorstop/host/mirrorstop_host.py",
+              "plan",
+              "--scenario",
+              "surface"
+            ],
+            "delegated_to_openshell": true,
+            "host_gate_ok": null,
+            "host_gate_reason": null
+          },
+          "summary": {
+            "outcome": "NO_VERIFIED_ROUTE",
+            "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+            "commit_deadline_sec": 0,
+            "max_outdoor_m": 100
+          }
+        }
+      ]
+    },
+    {
+      "hop": 8,
+      "where": "host",
+      "component": "host signed-confirmation gate (cmd_set_preference) + ms-ledger",
+      "confirmation_id": "b449481cd69e",
+      "ledger_entries": [
+        {
+          "seq": 14,
+          "event": "PREFERENCE_SET",
+          "details": {
+            "confirmation_id": "b449481cd69e",
+            "escalation_id": "9db72b07da9d",
+            "field": "max_outdoor_m",
+            "from": 150,
+            "to": 100
+          },
+          "hash": "e2c7addce0a0f8d9e7d62a993cb12bf03cdcd1f5080cdff7007ac8357eb56575",
+          "run_id": "MS-20261217-R7-1043"
+        }
+      ],
+      "max_outdoor_m_now": 100
+    },
+    {
+      "hop": 9,
+      "where": "OpenShell sandbox 'mirrorstop'",
+      "component": "openshell sandbox exec -n mirrorstop -- sh -c '/usr/local/bin/transit-fetch | python3 -m solver.plan_cli ...'",
+      "sandbox_id": "f2228ff4-76c8-4d90-add0-8daad9bbd629",
+      "plan_calls": [
+        {
+          "plugin_dispatch_ts": 1797522618.231,
+          "plugin_ms": 1670,
+          "summary": {
+            "outcome": "NO_VERIFIED_ROUTE",
+            "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+            "commit_deadline_sec": 0,
+            "max_outdoor_m": 100
+          }
+        }
+      ],
+      "live_openshell_log_lines": [
+        "[1797522618.562] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED",
+        "[1797522618.562] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully",
+        "[1797522618.562] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=110beb6d-0c86-4491-b1ea-c1ee1debe606, target=unix:/run/openshell/ssh.sock)",
+        "[1797522618.563] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging",
+        "[1797522618.563] [gateway] [INFO ] [openshell_server::grpc::sandbox] ExecSandboxInteractive (relay): command started",
+        "[1797522618.575] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(1823)",
+        "[1797522618.584] [sandbox] [OCSF ] [ocsf] CONFIG:PUBLISHED [INFO] Policy DNS mapped host.openshell.internal resolved=127.0.0.1 synthetic=198.18.0.2 ports=18081,18082,18083,18085 mapping_id=df8c46bd-a30e-425d-8ce5-1585268146f4",
+        "[1797522618.589] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/transit-fetch(1825) -> host.openshell.internal:18081 [policy:transit_feed engine:opa]",
+        "[1797522618.592] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18081/v1/lifts [policy:transit_feed engine:l7] [http_event_kind:decision request_sequence:1]",
+        "[1797522618.639] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(1823) [exit:0]",
+        "[1797522618.640] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=110beb6d-0c86-4491-b1ea-c1ee1debe606, target=unix:/run/openshell/ssh.sock)"
+      ],
+      "execution_evidence_lines": [
+        "[1797522618.562] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED",
+        "[1797522618.563] [gateway] [INFO ] [openshell_server::grpc::sandbox] ExecSandboxInteractive (relay): command started",
+        "[1797522618.575] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(1823)",
+        "[1797522618.589] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/transit-fetch(1825) -> host.openshell.internal:18081 [policy:transit_feed engine:opa]"
+      ]
+    },
+    {
+      "hop": 10,
+      "where": "returned to OpenClaw",
+      "component": "mirrorstop_plan tool result -> agent reply",
+      "outcome": "NO_VERIFIED_ROUTE",
+      "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+      "max_outdoor_m": 100,
+      "surface_outdoor_m": 125
+    }
+  ],
+  "route_flip": {
+    "before": "SURFACE_FALLBACK @ max_outdoor_m=150",
+    "after": "NO_VERIFIED_ROUTE @ max_outdoor_m=100"
+  },
+  "checks": {
+    "session_ids_found_in_openclaw_store": true,
+    "turn1_called_mirrorstop_escalate": true,
+    "turn2_called_set_preference_and_plan": true,
+    "plugin_dispatch_recorded_on_host": true,
+    "gate_ledger_entry_for_confirmation": true,
+    "sandbox_id_present": true,
+    "live_openshell_exec_lines_present": true,
+    "route_flipped": true,
+    "sandbox_mode_off_host_execution": true
+  },
+  "pass": true,
+  "boundary_statement": "openclaw agent --local runs the embedded OpenClaw agent on the host (agents.defaults.sandbox.mode=off). The mirrorstop-host plugin tools and host/mirrorstop_host.py run on the host; the signed-confirmation gate (mirrorstop_set_preference) is enforced on the host. mirrorstop_plan dispatched by the host plugin executes the transit fetch and solver inside the OpenShell sandbox 'mirrorstop' via openshell sandbox exec.",
+  "restored": {
+    "max_outdoor_m": 150,
+    "outcome": "SURFACE_FALLBACK",
+    "reason": "dual_platform_lift_outage",
+    "surface_outdoor_m": 125,
+    "surface_stop": "DAVISVILLE_SURFACE"
+  },
+  "finished_at": "2026-12-17T10:50:42-0500"
+}

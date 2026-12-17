@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>MIRRORSTOP Evidence Stub v2 · MS-20261217-R7-1043 · John K</title>
+<defs>
+  <radialGradient id="bg" cx="30%" cy="20%" r="95%"><stop offset="0" stop-color="#0E3557"/><stop offset=".55" stop-color="#0A2742"/><stop offset="1" stop-color="#071F36"/></radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF2D9" stop-opacity=".16"/><stop offset=".45" stop-color="#FFF2D9" stop-opacity=".07"/><stop offset="1" stop-color="#FFB640" stop-opacity=".10"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB640"/><stop offset=".6" stop-color="#FFF2D9" stop-opacity=".55"/><stop offset="1" stop-color="#FF715F"/></linearGradient>
+  <filter id="soft" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<line x1="0" y1="0" x2="0" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="40" y1="0" x2="40" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="80" y1="0" x2="80" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="120" y1="0" x2="120" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="160" y1="0" x2="160" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="200" y1="0" x2="200" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="240" y1="0" x2="240" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="280" y1="0" x2="280" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="320" y1="0" x2="320" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="360" y1="0" x2="360" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="400" y1="0" x2="400" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="440" y1="0" x2="440" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="480" y1="0" x2="480" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="520" y1="0" x2="520" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="560" y1="0" x2="560" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="600" y1="0" x2="600" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="640" y1="0" x2="640" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="680" y1="0" x2="680" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="720" y1="0" x2="720" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="760" y1="0" x2="760" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="800" y1="0" x2="800" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="840" y1="0" x2="840" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="880" y1="0" x2="880" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="920" y1="0" x2="920" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="960" y1="0" x2="960" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1000" y1="0" x2="1000" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1040" y1="0" x2="1040" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1080" y1="0" x2="1080" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1120" y1="0" x2="1120" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1160" y1="0" x2="1160" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1200" y1="0" x2="1200" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1240" y1="0" x2="1240" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1280" y1="0" x2="1280" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1320" y1="0" x2="1320" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1360" y1="0" x2="1360" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1400" y1="0" x2="1400" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1440" y1="0" x2="1440" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1480" y1="0" x2="1480" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1520" y1="0" x2="1520" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="1560" y1="0" x2="1560" y2="900" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="0" x2="1600" y2="0" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="40" x2="1600" y2="40" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="80" x2="1600" y2="80" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="120" x2="1600" y2="120" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="160" x2="1600" y2="160" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="200" x2="1600" y2="200" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="240" x2="1600" y2="240" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="280" x2="1600" y2="280" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="320" x2="1600" y2="320" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="360" x2="1600" y2="360" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="400" x2="1600" y2="400" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="440" x2="1600" y2="440" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="480" x2="1600" y2="480" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="520" x2="1600" y2="520" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="560" x2="1600" y2="560" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="600" x2="1600" y2="600" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="640" x2="1600" y2="640" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="680" x2="1600" y2="680" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="720" x2="1600" y2="720" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="760" x2="1600" y2="760" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="800" x2="1600" y2="800" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="840" x2="1600" y2="840" stroke="#FFF2D9" stroke-opacity=".035"/>
+<line x1="0" y1="880" x2="1600" y2="880" stroke="#FFF2D9" stroke-opacity=".035"/>
+<path d="M70,56 H1146 A24,24 0 0 0 1194,56 H1530 V640 H1194 A24,24 0 0 0 1146,640 H70 Z" transform="translate(0,18)" fill="#000" opacity=".45" filter="url(#soft)"/>
+<path d="M70,56 H1146 A24,24 0 0 0 1194,56 H1530 V640 H1194 A24,24 0 0 0 1146,640 H70 Z" fill="url(#glass)"/>
+<path d="M70,56 H1146 A24,24 0 0 0 1194,56 H1530 V640 H1194 A24,24 0 0 0 1146,640 H70 Z" fill="none" stroke="url(#rim)" stroke-width="2.4"/>
+<circle cx="1170" cy="96" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="118" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="140" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="162" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="184" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="206" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="228" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="250" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="272" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="294" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="316" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="338" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="360" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="382" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="404" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="426" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="448" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="470" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="492" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="514" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="536" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="558" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="580" r="3.2" fill="#071F36" opacity=".55"/>
+<circle cx="1170" cy="602" r="3.2" fill="#071F36" opacity=".55"/>
+<text x="126" y="126" font-family="Fraunces" font-size="50" font-weight="700" fill="#FFF2D9" text-anchor="start" letter-spacing="6" opacity="1.0">MIRRORSTOP</text>
+<text x="130" y="158" font-family="Inter" font-size="15" font-weight="600" fill="#FFB640" text-anchor="start" letter-spacing="2.2" opacity="1.0">EVIDENCE STUB · NVIDIA OPENSHELL PAIRED-CONTROL PROOF · MS-20261217-R7-1043</text>
+<rect x="126" y="178" width="988" height="1.4" fill="#FFF2D9" opacity=".35"/>
+<text x="130" y="222" font-family="Inter" font-size="14" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="2.2" opacity="0.62">CONSENT</text>
+<text x="430" y="222" font-family="JetBrains Mono" font-size="21" font-weight="600" fill="#FF715F" text-anchor="start" letter-spacing="0" opacity="1.0">ACTIVE → WITHDRAWN</text>
+<rect x="126" y="237" width="988" height="1" fill="#FFF2D9" opacity=".08"/>
+<text x="130" y="267" font-family="Inter" font-size="14" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="2.2" opacity="0.62">ACTIVE POLICY VERSION</text>
+<text x="430" y="267" font-family="JetBrains Mono" font-size="21" font-weight="600" fill="#FFB640" text-anchor="start" letter-spacing="0" opacity="1.0">v10  (submitted = loaded = queried)</text>
+<rect x="126" y="282" width="988" height="1" fill="#FFF2D9" opacity=".08"/>
+<text x="130" y="312" font-family="Inter" font-size="14" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="2.2" opacity="0.62">POLICY HASH</text>
+<text x="430" y="312" font-family="JetBrains Mono" font-size="21" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="0" opacity="1.0">rev eaf25e78b915 · effective 06f72fed5c9e1d7b…</text>
+<rect x="126" y="327" width="988" height="1" fill="#FFF2D9" opacity=".08"/>
+<text x="130" y="357" font-family="Inter" font-size="14" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="2.2" opacity="0.62">POST /v1/alerts</text>
+<text x="430" y="357" font-family="JetBrains Mono" font-size="21" font-weight="600" fill="#FF715F" text-anchor="start" letter-spacing="0" opacity="1.0">202 accepted → 403 policy_denied</text>
+<rect x="126" y="372" width="988" height="1" fill="#FFF2D9" opacity=".08"/>
+<text x="130" y="402" font-family="Inter" font-size="14" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="2.2" opacity="0.62">GET /v1/status</text>
+<text x="430" y="402" font-family="JetBrains Mono" font-size="21" font-weight="600" fill="#FFB640" text-anchor="start" letter-spacing="0" opacity="1.0">200 OK (still allowed)</text>
+<rect x="126" y="417" width="988" height="1" fill="#FFF2D9" opacity=".08"/>
+<text x="130" y="447" font-family="Inter" font-size="14" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="2.2" opacity="0.62">RELAY RECEIPTS</text>
+<text x="430" y="447" font-family="JetBrains Mono" font-size="21" font-weight="600" fill="#FFB640" text-anchor="start" letter-spacing="0" opacity="1.0">0 → 1 → 1</text>
+<rect x="126" y="462" width="988" height="1" fill="#FFF2D9" opacity=".08"/>
+<text x="130" y="492" font-family="Inter" font-size="14" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="2.2" opacity="0.62">MS-LEDGER</text>
+<text x="430" y="492" font-family="JetBrains Mono" font-size="21" font-weight="600" fill="#FFB640" text-anchor="start" letter-spacing="0" opacity="1.0">44 entries · CHAIN VALID</text>
+<rect x="126" y="507" width="988" height="1" fill="#FFF2D9" opacity=".08"/>
+<text x="130" y="537" font-family="Inter" font-size="14" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="2.2" opacity="0.62">SOLVER SUITE</text>
+<text x="430" y="537" font-family="JetBrains Mono" font-size="21" font-weight="600" fill="#FFB640" text-anchor="start" letter-spacing="0" opacity="1.0">684/684 distinct · 0 duplicates · 171×4</text>
+<rect x="126" y="552" width="988" height="1" fill="#FFF2D9" opacity=".08"/>
+<text x="130" y="582" font-family="Inter" font-size="14" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="2.2" opacity="0.62">LOCAL DECISION</text>
+<text x="430" y="582" font-family="JetBrains Mono" font-size="21" font-weight="600" fill="#FFF2D9" text-anchor="start" letter-spacing="0" opacity="1.0">Local decision 3.68 ms · Window 40 s</text>
+<rect x="126" y="597" width="988" height="1" fill="#FFF2D9" opacity=".08"/>
+<text x="1350.0" y="116" font-family="Inter" font-size="16" font-weight="700" fill="#FFB640" text-anchor="middle" letter-spacing="3.5" opacity="1.0">PROOF A · R7-1043</text>
+<text x="1350.0" y="144" font-family="JetBrains Mono" font-size="14" font-weight="500" fill="#FFF2D9" text-anchor="middle" letter-spacing="0" opacity="0.7">same POST /v1/alerts, twice</text>
+<g transform="rotate(-8 1350.0 234)">
+<rect x="1190.0" y="191" width="320" height="86" rx="12" fill="none" stroke="#FF715F" stroke-width="4.5"/>
+<text x="1350.0" y="247" font-family="Fraunces" font-size="31" font-weight="800" fill="#FF715F" text-anchor="middle" letter-spacing="1" opacity="1.0">POST 202 → 403</text>
+</g>
+<text x="1350.0" y="324" font-family="Inter" font-size="13" font-weight="600" fill="#FFF2D9" text-anchor="middle" letter-spacing="3" opacity="0.62">CONSENT · WITHDRAWN</text>
+<text x="1350.0" y="394" font-family="Fraunces" font-size="74" font-weight="700" fill="#FFB640" text-anchor="middle" letter-spacing="0" opacity="1.0">v10</text>
+<text x="1350.0" y="434" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#FFF2D9" text-anchor="middle" letter-spacing="0" opacity="1.0">Receipts 0 → 1 → 1</text>
+<text x="1350.0" y="462" font-family="JetBrains Mono" font-size="15" font-weight="500" fill="#FFB640" text-anchor="middle" letter-spacing="0" opacity="1.0">GET /v1/status · 200 OK</text>
+<rect x="1224.60" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1226.25" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1231.20" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1232.85" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1237.80" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1239.45" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1241.10" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1244.40" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1246.05" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1247.70" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1251.00" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1255.95" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1257.60" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1259.25" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1262.55" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1265.85" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1269.15" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1270.80" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1272.45" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1274.10" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1275.75" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1279.05" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1288.95" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1292.25" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1298.85" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1303.80" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1307.10" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1308.75" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1310.40" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1313.70" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1323.60" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1325.25" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1330.20" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1331.85" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1333.50" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1338.45" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1346.70" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1348.35" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1350.00" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1351.65" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1353.30" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1356.60" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1359.90" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1364.85" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1373.10" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1374.75" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1378.05" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1379.70" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1381.35" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1383.00" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1387.95" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1389.60" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1394.55" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1399.50" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1406.10" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1409.40" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1411.05" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1412.70" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1416.00" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1417.65" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1420.95" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1422.60" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1424.25" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1425.90" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1427.55" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1430.85" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1432.50" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1434.15" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1435.80" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1437.45" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1444.05" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1445.70" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1447.35" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1450.65" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1452.30" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1453.95" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1460.55" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1463.85" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1467.15" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1470.45" y="484" width="1.35" height="54" fill="#FFF2D9"/><rect x="1478.70" y="484" width="1.35" height="54" fill="#FFF2D9"/>
+<text x="1350.0" y="562" font-family="Inter" font-size="12" font-weight="600" fill="#FFF2D9" text-anchor="middle" letter-spacing="3" opacity="0.6">ms-ledger head</text>
+<text x="1350.0" y="584" font-family="JetBrains Mono" font-size="12.5" font-weight="500" fill="#FFF2D9" text-anchor="middle" letter-spacing="0" opacity="0.9">0ccee9d5f4144ba0ce43ea4379922edf</text>
+<text x="1350.0" y="602" font-family="JetBrains Mono" font-size="12.5" font-weight="500" fill="#FFF2D9" text-anchor="middle" letter-spacing="0" opacity="0.9">7c771542ee34e0200fdbdb71df04ac02</text>
+<line x1="70" y1="671" x2="1530" y2="671" stroke="#FFF2D9" stroke-opacity=".28" stroke-dasharray="2 10" stroke-width="2"/>
+<rect x="70" y="690" width="1460" height="148" rx="18" fill="#FF715F" fill-opacity=".07" stroke="#FF715F" stroke-width="2" stroke-dasharray="10 7"/>
+<text x="110" y="734" font-family="Inter" font-size="20" font-weight="800" fill="#FF715F" text-anchor="start" letter-spacing="3.5" opacity="1.0">PROOF B · AFTER TEST RESET</text>
+<text x="110" y="762" font-family="Inter" font-size="14" font-weight="500" fill="#FFF2D9" text-anchor="start" letter-spacing="0" opacity="0.7">consent reset to ACTIVE by a ledgered host operator step, then the credential guard is tested</text>
+<text x="110" y="806" font-family="JetBrains Mono" font-size="24" font-weight="700" fill="#FF715F" text-anchor="start" letter-spacing="0" opacity="1.0">credential_endpoint_mismatch · 1 blocked event</text>
+<text x="1490" y="734" font-family="JetBrains Mono" font-size="17" font-weight="600" fill="#FFB640" text-anchor="end" letter-spacing="0" opacity="1.0">authorized relay 202 accepted</text>
+<text x="1490" y="770" font-family="JetBrains Mono" font-size="17" font-weight="600" fill="#FF715F" text-anchor="end" letter-spacing="0" opacity="1.0">secondary endpoint 403 · FINDING:BLOCKED</text>
+<text x="1490" y="806" font-family="JetBrains Mono" font-size="15" font-weight="500" fill="#FFF2D9" text-anchor="end" letter-spacing="0" opacity="0.8">2 raw log lines → 1 event · secondary receipts 0</text>
+<text x="70" y="872" font-family="Inter" font-size="13" font-weight="400" fill="#FFF2D9" text-anchor="start" letter-spacing="0" opacity="0.55">Same words. Different authority.  Telemetry: deterministic local replay harness, not a live TTC API.  HTTP 202 means accepted, not delivered.</text>
+<text x="1530" y="872" font-family="Inter" font-size="13" font-weight="400" fill="#FFF2D9" text-anchor="end" letter-spacing="0" opacity="0.55">© 2026 John K · MS-20261217-R7-1043</text>
+</svg>

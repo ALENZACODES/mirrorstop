@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "consent": "WITHDRAWN",
+  "ledger_hash": "a542f5298d7ba725530fae394102b0e9df6944e7751753ce1a796e5163bfdd93",
+  "openshell_policy_set": "\u2713 Policy version 10 submitted (hash: eaf25e78b915)\n\u2713 Policy version 10 loaded (active version: 10)",
+  "policy_applied": true,
+  "policy_version_check": {
+    "confirmed": true,
+    "loaded_active_version": 10,
+    "queried_active_version": 10,
+    "queried_effective_hash": "06f72fed5c9e1d7bc3a11665c1b197c2fc04be14a991e4136fd6e2b5624dc46f",
+    "queried_revision": {
+      "hash": "eaf25e78b915",
+      "status": "Loaded",
+      "version": 10
+    },
+    "queried_status": "Effective",
+    "submitted_hash_prefix": "eaf25e78b915",
+    "submitted_version": 10
+  },
+  "since": 1797525032.5697064
+}

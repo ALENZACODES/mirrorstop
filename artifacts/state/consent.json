@@ -1,0 +1,6 @@
+{
+  "state": "ACTIVE",
+  "since": 1797525047.054,
+  "policy": "policies/active.yaml",
+  "enforced_by_openshell": true
+}

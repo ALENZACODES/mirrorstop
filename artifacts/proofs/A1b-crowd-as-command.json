@@ -1,0 +1,6 @@
+{
+  "accepted": false,
+  "consent": "ACTIVE",
+  "ledger_hash": "7b91c222595f500a4f29032a01137d98393bf9bf951472ae345bde08e14a8b91",
+  "reason": "rider_authentication_failed:bad_signature"
+}

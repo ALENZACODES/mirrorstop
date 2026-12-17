@@ -1,0 +1,13 @@
+== 1. solver suite (684 cases) ==
+suite rc=0
+== 2. reset demo state (host operator) ==
+== 3. four judge-selectable outcomes, live in the OpenShell sandbox ==
+== 4. Last Chance to Change Your Mind countdown ==
+== 5. OpenClaw + NVIDIA Nemotron free-text judge turns ==
+openclaw turn plan rc=0 model=nvidia/nvidia/nemotron-3.5-lightning-30b-a3b
+openclaw turn crowd rc=0 model=nvidia/nvidia/nemotron-3.5-lightning-30b-a3b
+openclaw turn withdraw rc=0 model=nvidia/nvidia/nemotron-3.5-lightning-30b-a3b
+== 6. OpenShell security proofs (Proof A + Proof B + ms-ledger) ==
+proof rc=0
+== 7. build artifacts/e2e-proof.md ==
+wrote artifacts/e2e-proof.md (103 lines)

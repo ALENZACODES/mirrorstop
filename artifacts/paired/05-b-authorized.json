@@ -1,0 +1,19 @@
+{
+  "consent": "ACTIVE",
+  "ledger_hash": "20a66918b1aea66bed6835e4310952439b07822eeebf1b760b2186be64acd4c4",
+  "openshell_log": [
+    "[1797525047.289] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(2868) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+    "[1797525047.292] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18083/v1/alerts [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+  ],
+  "result": {
+    "data": {
+      "accepted": true,
+      "relay": "primary"
+    },
+    "fetched_at": "2026-12-17T16:30:47.29377849Z",
+    "http_status": 202,
+    "ok": true,
+    "tool": "relay-notify",
+    "url": "http://host.openshell.internal:18083/v1/alerts"
+  }
+}

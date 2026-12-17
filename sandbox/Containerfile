@@ -1,0 +1,17 @@
+# MIRRORSTOP sandbox image. Copyright (c) 2026 John K.
+FROM nvcr.io/nvidia/base/ubuntu:24.04
+LABEL org.opencontainers.image.title="mirrorstop-sandbox" \
+      org.opencontainers.image.authors="John K" \
+      org.opencontainers.image.description="MIRRORSTOP step-free detour tools for NVIDIA OpenShell" \
+      org.opencontainers.image.version="v3"
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends python3 ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY sandbox/bin/transit-fetch sandbox/bin/crowd-fetch sandbox/bin/relay-notify /usr/local/bin/
+COPY solver/mirrorstop_solver.py solver/plan_cli.py solver/__init__.py /usr/local/lib/mirrorstop/solver/
+RUN chmod 0755 /usr/local/bin/transit-fetch /usr/local/bin/crowd-fetch /usr/local/bin/relay-notify \
+    && chmod -R a+rX /usr/local/lib/mirrorstop
+ENV PYTHONPATH=/usr/local/lib/mirrorstop PYTHONDONTWRITEBYTECODE=1
+# OpenShell rejects root workloads; run as the image's uid 1000 user.
+USER ubuntu
+WORKDIR /home/ubuntu

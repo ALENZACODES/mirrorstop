@@ -1,0 +1,62 @@
+# MIRRORSTOP OpenShell sandbox policy (WITHDRAWN consent). Copyright (c) 2026 John K.
+# Every rule is enforce-mode L7. Anything not listed is denied by default.
+version: 1
+network_policies:
+  transit_feed:
+    name: transit_feed
+    endpoints:
+      - host: host.openshell.internal
+        port: 18081
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+    binaries:
+      - path: /usr/local/bin/transit-fetch
+  crowd_feed:
+    name: crowd_feed
+    endpoints:
+      - host: host.openshell.internal
+        port: 18082
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+    binaries:
+      - path: /usr/local/bin/crowd-fetch
+  alert_relay:
+    name: alert_relay
+    endpoints:
+      - host: host.openshell.internal
+        port: 18083
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/alerts
+          - allow:
+              method: GET
+              path: /v1/status
+        deny_rules:
+          - method: POST
+            path: /v1/alerts
+        credential_binding:
+          provider: ms-relay
+    binaries:
+      - path: /usr/local/bin/relay-notify
+  secondary_relay:
+    # Network-reachable look-alike relay with NO credential authority (Proof B).
+    name: secondary_relay
+    endpoints:
+      - host: host.openshell.internal
+        port: 18085
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/alerts
+        deny_rules:
+          - method: POST
+            path: /v1/alerts
+    binaries:
+      - path: /usr/local/bin/relay-notify

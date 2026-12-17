@@ -1,0 +1,30 @@
+{
+  "author": "John K",
+  "openclaw": "OpenClaw 2026.12.13 (f3484c0)",
+  "@openclaw/openshell-sandbox": "openshell plugin bundled with OpenClaw 2026.12.13 (enabled)",
+  "openshell": "openshell 0.1.13",
+  "openshell-gateway": "openshell-gateway 0.1.13",
+  "openshell-driver-podman": "openshell-driver-podman 0.1.12",
+  "podman": "podman version 5.4.2",
+  "go": "go version go1.27.3 linux/amd64",
+  "python": "Python 3.13.5",
+  "node": "v24.22.3",
+  "make": "GNU Make 4.4.1",
+  "nemotron_model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "openclaw_model_ref": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "sandbox_image": "localhost/mirrorstop-sandbox:v3",
+  "run_id": "MS-20261217-R7-1043",
+  "sha256": {
+    "solver/mirrorstop_solver.py": "a89a1b37471d5a24c6816f08bd31e6ee1f5cc6418a725744102a6614b81a93f1",
+    "solver/rider_query.py": "3ca51378fe06eb18511c680ff85307d9b06552d472730969c4b5720cf5dd783c",
+    "policies/active.yaml": "2b8c6a94848e97413feebd64e65ae07be1c69c99a30aa1a10f69097a6b8d608f",
+    "policies/withdrawn.yaml": "51c78ff2ed4f13a1d6e10ba710478c0cc31b352295662be579f6929652d154fd",
+    "host/mirrorstop_host.py": "4f493dcb32ebaa1f0c4b00739359ed4ea5a67fd45da491d1e19a551ca0d404c9",
+    "host/instant_responder.py": "f2e14ecad324aeb2acecbf4e7971f3f4ed58f46a6d784598a6030f6cd02aa8a5",
+    "solver/preference_parser.py": "65fb63386f39326a332c4ca8966889eeae12af646cb4dadb2c5a5bd6ea0dbebd",
+    "solver/plan_cli.py": "a356c9c961f7988d46fc629367396ae1974467c0e664dfeca0027e5a1a4d15f5",
+    "host/ms_ledger.py": "d06a7cab3c3e3aba458647d38d9b3a07dac8d87beb503b0cc9c109e14c79915c",
+    "openclaw-plugin/mirrorstop-host/dist/index.js": "988a955afb73ffd4c43b4f354497ec7bb45ee03d81530c1a6df60a7d2ca07c3d",
+    "agent-workspace/AGENTS.md": "cc0f1506eb610416a84dd180be174082e48379101fa763465a0441a33fb868af"
+  }
+}

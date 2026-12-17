@@ -1,0 +1,41 @@
+{
+  "openshell_log": [
+    "[1797511605.063] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/transit-fetch(454) -> host.openshell.internal:18081 [policy:transit_feed engine:opa]",
+    "[1797511605.065] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18081/v1/lifts [policy:transit_feed engine:l7] [http_event_kind:decision request_sequence:1]"
+  ],
+  "plan": {
+    "commit_deadline_sec": 40,
+    "commit_locked": false,
+    "consent_active": true,
+    "crowd_flags": [],
+    "decision_ms": 0.06759600364603102,
+    "eta_sec": 510,
+    "exit_lift": "ST_CLAIR_NB",
+    "exit_platform": "NB",
+    "feed_scenario": "direct_clear",
+    "freshness_verified": true,
+    "lifts_relied_on": [
+      "ST_CLAIR_NB",
+      "ST_CLAIR_STREET"
+    ],
+    "outcome": "DIRECT_CLEAR",
+    "path": [
+      "BLOOR_YONGE",
+      "ROSEDALE",
+      "SUMMERHILL",
+      "ST_CLAIR"
+    ],
+    "reason": "destination_platform_lift_verified",
+    "ride_past_stations": 0,
+    "surface_stop": null,
+    "telemetry_rows": 254,
+    "transfer_station": null,
+    "turnback_station": null
+  },
+  "ran_in": "openshell sandbox mirrorstop",
+  "scenario": "direct",
+  "trip": {
+    "destination": "ST_CLAIR",
+    "origin": "BLOOR_YONGE"
+  }
+}

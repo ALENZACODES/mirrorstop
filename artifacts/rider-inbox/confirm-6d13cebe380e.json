@@ -1,0 +1,8 @@
+{
+  "rider": "demo-rider",
+  "text": "[6d13cebe380e] Yes, 140 metres is right.",
+  "ts": 1797524439.983,
+  "nonce": "8ce2ed23e6dc8b160674fdff",
+  "channel": "rider-device",
+  "sig": "e2e496f4beb349145cae4e93357fd6d032f87ca01845226524df0377be76fec1"
+}

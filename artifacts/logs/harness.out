@@ -1,0 +1,1 @@
+{"harness": "up", "ports": {"transit": 18081, "crowd": 18082, "relay": 18083, "attacker": 18084, "relay_secondary": 18085}}

@@ -1,0 +1,69 @@
+{
+  "plugins": {
+    "entries": {
+      "openshell": {
+        "enabled": true,
+        "config": {
+          "command": "/opt/openclaw-round2/bin/openshell",
+          "from": "localhost/mirrorstop-sandbox:v3",
+          "mode": "remote",
+          "policy": "/opt/openclaw-round2/mirrorstop/policies/active.yaml",
+          "autoProviders": false,
+          "timeoutSeconds": 180
+        }
+      },
+      "anthropic": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        }
+      },
+      "codex": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        }
+      },
+      "mirrorstop-host": {
+        "enabled": true
+      }
+    },
+    "load": {
+      "paths": [
+        "/opt/openclaw-round2/mirrorstop/openclaw-plugin/mirrorstop-host"
+      ]
+    }
+  },
+  "meta": {
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "skillWorkshopPlugin": true,
+      "skillLibraryToolSplit": true
+    },
+    "lastTouchedVersion": "2026.12.13"
+  },
+  "models": {
+    "providers": {
+      "nvidia": {
+        "baseUrl": "https://integrate.api.nvidia.com/v1",
+        "api": "openai-completions"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+      },
+      "workspace": "/opt/openclaw-round2/mirrorstop/agent-workspace",
+      "sandbox": {
+        "mode": "off",
+        "backend": "openshell",
+        "scope": "agent",
+        "workspaceAccess": "ro"
+      }
+    }
+  }
+}

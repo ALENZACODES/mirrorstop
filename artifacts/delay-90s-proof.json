@@ -1,0 +1,89 @@
+{
+  "test": "tests/test_90s_delay_resilience.py",
+  "author": "John K",
+  "pass": true,
+  "injected_model_delay_sec": 90.0,
+  "query": "I'm on Line 1 from Bloor-Yonge to Davisville and I depend on elevators. The Davisville northbound platform elevator just went out. About 50 seconds until Davisville. What do I do?",
+  "instant_decision": {
+    "outcome": "MIRRORSTOP_VERIFIED",
+    "instruction": "Stay on past Davisville. At Eglinton, cross the centre platform (level, no lift) to the opposite train, ride back, and exit at Davisville by the SB platform lift.",
+    "turnback_station": "EGLINTON",
+    "turnback_mode": "cross_platform_level_centre_platform",
+    "exit_lift": "DAVISVILLE_SB",
+    "eta_sec": 1055,
+    "commit_deadline_sec": 40,
+    "solver_ms": 0.1059,
+    "delivered_ms_including_parse_and_narrator_start": 3.6753,
+    "seconds_to_spare": 39.9963,
+    "decided_by": "deterministic solver (no model in the decision path)",
+    "plan_sha256": "64d2886340cb79922eeb689905869bce4007741f88c6c5a5296252068ff043c8"
+  },
+  "rider_action_while_model_thinking": {
+    "state": "COMMITTED",
+    "outcome": "MIRRORSTOP_VERIFIED",
+    "reason": "acted_within_commit_window",
+    "seconds_to_spare": 37.996
+  },
+  "narration": {
+    "status": "DONE",
+    "narration_sec": 90.0,
+    "arrived_after_commit_deadline": true,
+    "text": "MODEL (late): you should exit at Davisville on the northbound platform.",
+    "effect_on_decision": "none (plan hash unchanged)"
+  },
+  "fail_closed": {
+    "act_after_window_expired": {
+      "state": "FAIL_CLOSED",
+      "outcome": "NO_VERIFIED_ROUTE",
+      "reason": "commit_window_expired_before_boarding",
+      "instruction": "Do not act on the earlier plan. Request a fresh verified plan."
+    },
+    "act_at_model_delay": {
+      "state": "FAIL_CLOSED",
+      "outcome": "NO_VERIFIED_ROUTE",
+      "reason": "commit_window_expired_before_boarding",
+      "instruction": "Do not act on the earlier plan. Request a fresh verified plan."
+    },
+    "stale_telemetry": {
+      "state": "FAIL_CLOSED",
+      "outcome": "NO_VERIFIED_ROUTE",
+      "reason": "telemetry_stale_at_action_time"
+    },
+    "opposite_platform_unverified": "opposite_platform_telemetry_stale"
+  },
+  "serial_wait_for_model_design_ms": 90003.7,
+  "instant_latency_sample": {
+    "n": 200,
+    "p50_ms": 0.6337,
+    "p95_ms": 0.6901,
+    "p99_ms": 0.8156,
+    "max_ms": 2.2472,
+    "mean_ms": 0.6473
+  },
+  "checks": {
+    "outcome_is_MIRRORSTOP_VERIFIED": true,
+    "turnback_is_EGLINTON": true,
+    "exit_is_DAVISVILLE_SB": true,
+    "commit_window_40s": true,
+    "delivered_under_50ms": true,
+    "solver_under_1ms": true,
+    "spare_over_39_9s": true,
+    "narration_pending_at_delivery": true,
+    "act_in_window_committed": true,
+    "narration_still_pending_when_rider_acted": true,
+    "expired_window_fails_closed": true,
+    "model_paced_action_fails_closed": true,
+    "stale_telemetry_fails_closed": true,
+    "unverified_opposite_refuses": true,
+    "unparseable_query_refuses": true,
+    "narration_arrived_after_deadline_flagged": true,
+    "narration_took_at_least_delay": true,
+    "decision_unchanged_by_late_model": true,
+    "serial_design_would_miss_window": true,
+    "instant_p99_under_50ms": true
+  },
+  "total_wall_sec": 90.026,
+  "disclaimer": "Lift telemetry from the deterministic local replay harness, not a live TTC API.",
+  "finished_at_unix": 1797522328.146,
+  "run_id": "MS-20261217-R7-1043"
+}

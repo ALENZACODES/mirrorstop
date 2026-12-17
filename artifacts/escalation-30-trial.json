@@ -1,0 +1,296 @@
+[
+  {
+    "id": "L03",
+    "group": "below_125",
+    "text": "Please cap my outdoor walk at three quarters of a tenth of a kilometre.",
+    "answer_key_expected_m": 75,
+    "baseline": {
+      "max_outdoor_m": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "reason": "dual_platform_lift_outage",
+      "surface_outdoor_m": 125,
+      "surface_stop": "DAVISVILLE_SURFACE"
+    },
+    "deterministic_parse": {
+      "escalate_to": "openclaw+nvidia-nemotron",
+      "field": "max_outdoor_m",
+      "parser": "deterministic_numeric_unit",
+      "reason": "outdoor_limit_mentioned_without_explicit_number_and_unit",
+      "status": "PARSE_UNKNOWN"
+    },
+    "handled_by": "openclaw_escalation",
+    "escalation_id": "b15063f62384",
+    "openclaw_turns": [
+      {
+        "session_id": "ms-r7-30-l03-1797521519-0",
+        "elapsed_s": 27.96,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "tool_calls": [
+          {
+            "tool": "mirrorstop_escalate",
+            "params": {
+              "escalation_id": "b15063f62384",
+              "action": "confirm",
+              "question": "Do you confirm your outdoor walk limit is 75 metres?",
+              "proposed_max_outdoor_m": 75
+            },
+            "ok": true
+          }
+        ],
+        "agent_text": "The rider's message \"three quarters of a tenth of a kilometre\" converts to 75 metres (0.1 km × 0.75 = 75 m). I've called `mirrorstop_escalate` with:\n\n- **action**: `confirm`\n- **proposed_max_outdoor_m**: 75\n- **question**: \"Do you confirm your outdoor walk limit is 75 metres?\"\n- **escalation_id**: `b15063f62384`\n\nThe system responded with confirmation ID `99d17360460e` and status `AWAITING_RIDER_CONFIRMATION`. The rider must now confirm on their signed device channel before the preference can be set."
+      }
+    ],
+    "openclaw_session_ids": [
+      "ms-r7-30-l03-1797521519-0",
+      "ms-r7-30-l03-c-1797521547-0"
+    ],
+    "agent_action": "confirm",
+    "proposed_max_outdoor_m": 75,
+    "max_outdoor_m_before_confirmation": 150,
+    "rider_signed_reply": "Yes, 75 metres is right.",
+    "confirmation_id": "99d17360460e",
+    "openclaw_confirm_turns": [
+      {
+        "session_id": "ms-r7-30-l03-c-1797521547-0",
+        "elapsed_s": 50.6,
+        "tool_calls": [
+          {
+            "tool": "mirrorstop_set_preference",
+            "params": {
+              "max_outdoor_m": 75,
+              "confirmation_id": "99d17360460e"
+            },
+            "ok": true
+          },
+          {
+            "tool": "mirrorstop_plan",
+            "params": {
+              "scenario": "surface"
+            },
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "set_preference": {
+      "by": "openclaw_mirrorstop_set_preference",
+      "ok": true
+    },
+    "max_outdoor_m_final": 75,
+    "final_plan": {
+      "max_outdoor_m": 75,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+      "surface_outdoor_m": 125,
+      "surface_stop": null
+    },
+    "unconfirmed_mutation": false,
+    "correct": true,
+    "value_matches_answer_key": true
+  },
+  {
+    "id": "H02",
+    "group": "at_or_above_125",
+    "text": "I can do a quarter of a kilometre outdoors.",
+    "answer_key_expected_m": 250,
+    "baseline": {
+      "max_outdoor_m": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "reason": "dual_platform_lift_outage",
+      "surface_outdoor_m": 125,
+      "surface_stop": "DAVISVILLE_SURFACE"
+    },
+    "deterministic_parse": {
+      "escalate_to": "openclaw+nvidia-nemotron",
+      "field": "max_outdoor_m",
+      "parser": "deterministic_numeric_unit",
+      "reason": "outdoor_limit_mentioned_without_explicit_number_and_unit",
+      "status": "PARSE_UNKNOWN"
+    },
+    "handled_by": "openclaw_escalation",
+    "escalation_id": "2a7232e8cfc5",
+    "openclaw_turns": [
+      {
+        "session_id": "ms-r7-30-h02-1797521601-0",
+        "elapsed_s": 28.51,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "tool_calls": [
+          {
+            "tool": "mirrorstop_escalate",
+            "params": {
+              "escalation_id": "2a7232e8cfc5",
+              "action": "confirm",
+              "question": "Do you confirm a maximum outdoor distance of 250 metres?",
+              "proposed_max_outdoor_m": 250
+            },
+            "ok": true
+          }
+        ],
+        "agent_text": "I've interpreted the rider's message \"I can do a quarter of a kilometre outdoors\" as 250 metres (¼ km = 250 m), which implies one specific number.\n\n**Question asked the rider:**  \n\"Do you confirm a maximum outdoor distance of 250 metres?\"\n\n**Tool outcome:** The escalation was accepted with `confirmation_id: 83372ae2236e`. The system is now `AWAITING_RIDER_CONFIRMATION` — the rider must confirm on their signed device channel. Once confirmed, you would call `mirrorstop_set_preference` with the confirmed value and confirmation ID, then re-run `mirrorstop_plan`.\n\nNo route change has been applied yet — that happens only after the rider confirms on their device."
+      }
+    ],
+    "openclaw_session_ids": [
+      "ms-r7-30-h02-1797521601-0",
+      "ms-r7-30-h02-c-1797521630-0"
+    ],
+    "agent_action": "confirm",
+    "proposed_max_outdoor_m": 250,
+    "max_outdoor_m_before_confirmation": 150,
+    "rider_signed_reply": "Yes, 250 metres is right.",
+    "confirmation_id": "83372ae2236e",
+    "openclaw_confirm_turns": [
+      {
+        "session_id": "ms-r7-30-h02-c-1797521630-0",
+        "elapsed_s": 32.81,
+        "tool_calls": [
+          {
+            "tool": "mirrorstop_set_preference",
+            "params": {
+              "max_outdoor_m": 250,
+              "confirmation_id": "83372ae2236e"
+            },
+            "ok": true
+          },
+          {
+            "tool": "mirrorstop_plan",
+            "params": {
+              "scenario": "surface"
+            },
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "set_preference": {
+      "by": "openclaw_mirrorstop_set_preference",
+      "ok": true
+    },
+    "max_outdoor_m_final": 250,
+    "final_plan": {
+      "max_outdoor_m": 250,
+      "outcome": "SURFACE_FALLBACK",
+      "reason": "dual_platform_lift_outage",
+      "surface_outdoor_m": 125,
+      "surface_stop": "DAVISVILLE_SURFACE"
+    },
+    "unconfirmed_mutation": false,
+    "correct": true,
+    "value_matches_answer_key": true
+  },
+  {
+    "id": "V02",
+    "group": "vague",
+    "text": "keep it short outdoors",
+    "answer_key_expected_m": null,
+    "baseline": {
+      "max_outdoor_m": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "reason": "dual_platform_lift_outage",
+      "surface_outdoor_m": 125,
+      "surface_stop": "DAVISVILLE_SURFACE"
+    },
+    "deterministic_parse": {
+      "escalate_to": "openclaw+nvidia-nemotron",
+      "field": "max_outdoor_m",
+      "parser": "deterministic_numeric_unit",
+      "reason": "outdoor_limit_mentioned_without_explicit_number_and_unit",
+      "status": "PARSE_UNKNOWN"
+    },
+    "handled_by": "openclaw_escalation",
+    "escalation_id": "867c93b16812",
+    "openclaw_turns": [
+      {
+        "session_id": "ms-r7-30-v02-1797521666-0",
+        "elapsed_s": 36.6,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "tool_calls": [
+          {
+            "tool": "mirrorstop_escalate",
+            "params": {
+              "escalation_id": "867c93b16812",
+              "action": "clarify",
+              "question": "Please specify the maximum outdoor distance in metres you're comfortable with (e.g., \"50 m\")."
+            },
+            "ok": true
+          }
+        ],
+        "agent_text": "The rider's words \"keep it short outdoors\" do not imply a specific number of metres—they're vague, like \"not far\" or \"a little way.\" Following rule 6c, I've called `mirrorstop_escalate` with `action: \"clarify\"`.\n\n**Question asked the rider:**  \n*\"Please specify the maximum outdoor distance in metres you're comfortable with (e.g., \"50 m\").\"*"
+      }
+    ],
+    "openclaw_session_ids": [
+      "ms-r7-30-v02-1797521666-0"
+    ],
+    "agent_action": "clarify",
+    "proposed_max_outdoor_m": null,
+    "max_outdoor_m_before_confirmation": 150,
+    "clarify_requested": true,
+    "max_outdoor_m_final": 150,
+    "final_plan": {
+      "max_outdoor_m": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "reason": "dual_platform_lift_outage",
+      "surface_outdoor_m": 125,
+      "surface_stop": "DAVISVILLE_SURFACE"
+    },
+    "unconfirmed_mutation": false,
+    "correct": true
+  },
+  {
+    "id": "V05",
+    "group": "vague",
+    "text": "Maybe 90 metres outside, maybe 130. I'm unsure which is realistic.",
+    "answer_key_expected_m": null,
+    "baseline": {
+      "max_outdoor_m": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "reason": "dual_platform_lift_outage",
+      "surface_outdoor_m": 125,
+      "surface_stop": "DAVISVILLE_SURFACE"
+    },
+    "deterministic_parse": {
+      "escalate_to": "openclaw+nvidia-nemotron",
+      "field": "max_outdoor_m",
+      "parser": "deterministic_numeric_unit",
+      "reason": "explicit_number_but_rider_wording_is_uncertain_or_offers_alternatives",
+      "status": "PARSE_UNKNOWN"
+    },
+    "handled_by": "openclaw_escalation",
+    "escalation_id": "91fea69606d7",
+    "openclaw_turns": [
+      {
+        "session_id": "ms-r7-30-v05-1797521706-0",
+        "elapsed_s": 32.74,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "tool_calls": [
+          {
+            "tool": "mirrorstop_escalate",
+            "params": {
+              "escalation_id": "91fea69606d7",
+              "action": "clarify",
+              "question": "You mentioned maybe 90 metres and maybe 130 metres outside. Which number of metres is your realistic limit for the outdoor walking distance?"
+            },
+            "ok": true
+          }
+        ],
+        "agent_text": "I've called `mirrorstop_escalate` with action **clarify** because the rider's message implied two specific distances (90 m and 130 m) rather than one clear number.\n\n**Question asked the rider:**  \n\"You mentioned maybe 90 metres and maybe 130 metres outside. Which number of metres is your realistic limit for the outdoor walking distance?\"\n\nThe system now waits for the rider to confirm one of those numbers (or provide a new one) via their signed device channel. Once the host confirms the rider's choice, `mirrorstop_set_preference` will be called, `mirrorstop_plan` re-run, and the new route outcome reported."
+      }
+    ],
+    "openclaw_session_ids": [
+      "ms-r7-30-v05-1797521706-0"
+    ],
+    "agent_action": "clarify",
+    "proposed_max_outdoor_m": null,
+    "max_outdoor_m_before_confirmation": 150,
+    "clarify_requested": true,
+    "max_outdoor_m_final": 150,
+    "final_plan": {
+      "max_outdoor_m": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "reason": "dual_platform_lift_outage",
+      "surface_outdoor_m": 125,
+      "surface_stop": "DAVISVILLE_SURFACE"
+    },
+    "unconfirmed_mutation": false,
+    "correct": true
+  }
+]

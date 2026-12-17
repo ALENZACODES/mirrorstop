@@ -1,0 +1,130 @@
+{
+  "run_id": "MS-20261217-R7-1043",
+  "author": "John K",
+  "archived_chain": {
+    "file": "artifacts/ledger-archive/ms-ledger-before-MS-20261217-R6-0911.jsonl",
+    "entries": 104,
+    "head": "81943572be0fa050086978f8c5bcf1599024a5bac8c5d866577bf65efbfccb1b",
+    "trusted_head": "81943572be0fa050086978f8c5bcf1599024a5bac8c5d866577bf65efbfccb1b",
+    "head_matches_trusted": true,
+    "trusted_entries": 104,
+    "chain_valid": true,
+    "problems": [],
+    "sha256_of_file": "4d3f426481e0c5ed52f343876b51dd5579b3beb847c8704bb7505d1c37e92887"
+  },
+  "current_epoch": {
+    "file": "artifacts/ms-ledger.jsonl",
+    "entries": 44,
+    "head": "0ccee9d5f4144ba0ce43ea4379922edf7c771542ee34e0200fdbdb71df04ac02",
+    "chain_valid": true,
+    "problems": [],
+    "run_ids": [
+      "MS-20261217-R7-1043"
+    ]
+  },
+  "epoch_linkage": {
+    "linked": true,
+    "problems": [],
+    "epoch_start_event": "LEDGER_EPOCH_START",
+    "epoch_start_run_id": "MS-20261217-R7-1043",
+    "commits_to_root_archived_head": "81943572be0fa050086978f8c5bcf1599024a5bac8c5d866577bf65efbfccb1b",
+    "root_archive_file": "artifacts/ledger-archive/ms-ledger-before-MS-20261217-R6-0911.jsonl",
+    "root_commit_field": "root_archived_head",
+    "previous_epoch_archive_file": "artifacts/ledger-archive/ms-ledger-before-MS-20261217-R7-1043.jsonl",
+    "previous_epoch_head_committed": "34aeaea581de4440d0e2ed0843dc49a14cf27024c8430015a44997ce8f5d8dc7",
+    "previous_epoch_entries": 25,
+    "previous_epoch_link_valid": true,
+    "epoch_start_hash": "4db5f9964ef290d463eb08c4cfa124d1242a18dcc9cf8ad250f45eef8d0abaf1"
+  },
+  "tamper_tests": [
+    {
+      "id": "T1",
+      "case": "payload mutated (archived chain, entry 51 details changed)",
+      "chain": "archived-104",
+      "chain_valid": false,
+      "problems": [
+        "seq 51: hash mismatch"
+      ],
+      "detected": true
+    },
+    {
+      "id": "T2",
+      "case": "entry deleted (current epoch, seq 23 PREFERENCE_SET removed)",
+      "chain": "current-epoch",
+      "chain_valid": false,
+      "problems": [
+        "seq 24: expected seq 23",
+        "seq 24: prev_hash mismatch",
+        "seq 25: expected seq 24",
+        "seq 26: expected seq 25",
+        "seq 27: expected seq 26",
+        "seq 28: expected seq 27",
+        "seq 29: expected seq 28",
+        "seq 30: expected seq 29",
+        "seq 31: expected seq 30",
+        "seq 32: expected seq 31",
+        "seq 33: expected seq 32",
+        "seq 34: expected seq 33",
+        "seq 35: expected seq 34",
+        "seq 36: expected seq 35",
+        "seq 37: expected seq 36",
+        "seq 38: expected seq 37",
+        "seq 39: expected seq 38",
+        "seq 40: expected seq 39",
+        "seq 41: expected seq 40",
+        "seq 42: expected seq 41",
+        "seq 43: expected seq 42",
+        "seq 44: expected seq 43",
+        "entry count 43 != trusted count 44"
+      ],
+      "detected": true
+    },
+    {
+      "id": "T2b",
+      "case": "tail entry deleted (current epoch, last entry removed; checked against trusted count+head)",
+      "chain": "current-epoch",
+      "chain_valid": false,
+      "problems": [
+        "entry count 43 != trusted count 44",
+        "head 20a66918b1aea66bed6835e4310952439b07822eeebf1b760b2186be64acd4c4 != trusted head 0ccee9d5f4144ba0ce43ea4379922edf7c771542ee34e0200fdbdb71df04ac02"
+      ],
+      "detected": true
+    },
+    {
+      "id": "T3",
+      "case": "prev_hash broken (current epoch, seq 6 prev_hash replaced)",
+      "chain": "current-epoch",
+      "chain_valid": false,
+      "problems": [
+        "seq 6: prev_hash mismatch",
+        "seq 6: hash mismatch"
+      ],
+      "detected": true
+    },
+    {
+      "id": "T4",
+      "case": "epoch anchor mutated (entry 1 root_archived_head changed, attacker re-chained all hashes)",
+      "chain": "current-epoch",
+      "internal_hash_chain_valid_after_rechaining": true,
+      "epoch_link_valid": false,
+      "chain_valid": false,
+      "problems": [
+        "epoch start root anchor 0000000000000000000000000000000000000000000000000000000000000001 != archived 104-entry head 81943572be0fa050086978f8c5bcf1599024a5bac8c5d866577bf65efbfccb1b"
+      ],
+      "detected": true
+    },
+    {
+      "id": "T4b",
+      "case": "epoch anchor mutated (naive edit, hashes not recomputed)",
+      "chain": "current-epoch",
+      "chain_valid": false,
+      "problems": [
+        "seq 1: hash mismatch"
+      ],
+      "detected": true
+    }
+  ],
+  "tamper_core_4_all_detected": true,
+  "originals_untouched": true,
+  "pass": true
+}

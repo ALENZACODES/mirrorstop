@@ -1,0 +1,15 @@
+# MIRRORSTOP alert relay credential profile. Copyright (c) 2026 John K.
+# Endpointless on purpose: the credential resolves ONLY where a sandbox
+# policy endpoint names this provider via credential_binding.
+id: mirrorstop-relay
+display_name: MIRRORSTOP Alert Relay
+description: Bearer credential for the MIRRORSTOP trusted-contact alert relay
+category: other
+credentials:
+  - name: relay_token
+    description: Relay bearer token (substituted by the OpenShell proxy, never visible in the sandbox)
+    env_vars: [MIRRORSTOP_RELAY_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+binaries: [/usr/local/bin/relay-notify]

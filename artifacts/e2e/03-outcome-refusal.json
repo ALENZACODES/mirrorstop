@@ -1,0 +1,33 @@
+{
+  "openshell_log": [
+    "[1797511609.249] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/transit-fetch(485) -> host.openshell.internal:18081 [policy:transit_feed engine:opa]",
+    "[1797511609.251] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18081/v1/lifts [policy:transit_feed engine:l7] [http_event_kind:decision request_sequence:1]"
+  ],
+  "plan": {
+    "commit_deadline_sec": 0,
+    "commit_locked": false,
+    "consent_active": true,
+    "crowd_flags": [],
+    "decision_ms": 0.06464001489803195,
+    "eta_sec": 0,
+    "exit_lift": null,
+    "exit_platform": "NB",
+    "feed_scenario": "st_clair_nb_out_sb_telemetry_stale",
+    "freshness_verified": false,
+    "lifts_relied_on": [],
+    "outcome": "NO_VERIFIED_ROUTE",
+    "path": [],
+    "reason": "opposite_platform_telemetry_stale",
+    "ride_past_stations": 0,
+    "surface_stop": null,
+    "telemetry_rows": 254,
+    "transfer_station": null,
+    "turnback_station": null
+  },
+  "ran_in": "openshell sandbox mirrorstop",
+  "scenario": "refusal",
+  "trip": {
+    "destination": "ST_CLAIR",
+    "origin": "BLOOR_YONGE"
+  }
+}

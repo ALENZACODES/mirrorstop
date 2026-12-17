@@ -1,0 +1,6 @@
+{
+  "accepted": false,
+  "consent": "WITHDRAWN",
+  "ledger_hash": "6d0cc7f116216eadc9430619d027a111f574aa17c0f74474dfb057e28af94551",
+  "reason": "rider_authentication_failed:replayed_nonce"
+}

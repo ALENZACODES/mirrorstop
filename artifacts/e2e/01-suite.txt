@@ -1,0 +1,1 @@
+{"total": 684, "passed": 684, "failed": 0, "pass_rate": 1.0, "latency_ms": {"p50": 0.03, "p95": 0.0396, "p99": 0.0542, "max": 0.082, "mean": 0.0302}, "outcomes": {"MIRRORSTOP_VERIFIED": 253, "DIRECT_CLEAR": 165, "SURFACE_FALLBACK": 90, "NO_VERIFIED_ROUTE": 176}}

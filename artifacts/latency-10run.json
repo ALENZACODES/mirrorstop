@@ -1,0 +1,166 @@
+{
+  "author": "John K",
+  "runs": [
+    {
+      "run": 1,
+      "solver_ms": 0.0714,
+      "instant_scenario_ms": 0.6454,
+      "instant_free_text_ms": 3.1681,
+      "sandbox_plan_ms_incl_log_capture": 1485.3,
+      "sandbox_status_probe_ms_incl_log_capture": 1441.3,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    },
+    {
+      "run": 2,
+      "solver_ms": 0.0869,
+      "instant_scenario_ms": 0.6182,
+      "instant_free_text_ms": 0.8251,
+      "sandbox_plan_ms_incl_log_capture": 1436.4,
+      "sandbox_status_probe_ms_incl_log_capture": 1403.6,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    },
+    {
+      "run": 3,
+      "solver_ms": 0.0823,
+      "instant_scenario_ms": 0.6337,
+      "instant_free_text_ms": 0.7989,
+      "sandbox_plan_ms_incl_log_capture": 1504.0,
+      "sandbox_status_probe_ms_incl_log_capture": 1433.1,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    },
+    {
+      "run": 4,
+      "solver_ms": 0.0832,
+      "instant_scenario_ms": 0.6292,
+      "instant_free_text_ms": 0.8323,
+      "sandbox_plan_ms_incl_log_capture": 1459.6,
+      "sandbox_status_probe_ms_incl_log_capture": 1405.7,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    },
+    {
+      "run": 5,
+      "solver_ms": 0.0998,
+      "instant_scenario_ms": 1.1438,
+      "instant_free_text_ms": 1.8095,
+      "sandbox_plan_ms_incl_log_capture": 1442.0,
+      "sandbox_status_probe_ms_incl_log_capture": 1400.7,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    },
+    {
+      "run": 6,
+      "solver_ms": 0.0903,
+      "instant_scenario_ms": 0.6738,
+      "instant_free_text_ms": 0.8504,
+      "sandbox_plan_ms_incl_log_capture": 1447.5,
+      "sandbox_status_probe_ms_incl_log_capture": 1411.0,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    },
+    {
+      "run": 7,
+      "solver_ms": 0.0838,
+      "instant_scenario_ms": 0.7861,
+      "instant_free_text_ms": 0.9583,
+      "sandbox_plan_ms_incl_log_capture": 1487.7,
+      "sandbox_status_probe_ms_incl_log_capture": 1428.9,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    },
+    {
+      "run": 8,
+      "solver_ms": 0.1154,
+      "instant_scenario_ms": 1.1294,
+      "instant_free_text_ms": 1.1803,
+      "sandbox_plan_ms_incl_log_capture": 1503.5,
+      "sandbox_status_probe_ms_incl_log_capture": 1448.7,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    },
+    {
+      "run": 9,
+      "solver_ms": 0.1048,
+      "instant_scenario_ms": 0.6653,
+      "instant_free_text_ms": 0.7623,
+      "sandbox_plan_ms_incl_log_capture": 1450.1,
+      "sandbox_status_probe_ms_incl_log_capture": 1433.5,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    },
+    {
+      "run": 10,
+      "solver_ms": 0.0778,
+      "instant_scenario_ms": 0.6196,
+      "instant_free_text_ms": 0.8094,
+      "sandbox_plan_ms_incl_log_capture": 1466.9,
+      "sandbox_status_probe_ms_incl_log_capture": 1421.8,
+      "solver_outcome": "MIRRORSTOP_VERIFIED",
+      "free_text_outcome": "MIRRORSTOP_VERIFIED",
+      "sandbox_outcome": "MIRRORSTOP_VERIFIED",
+      "status_http": 200
+    }
+  ],
+  "summary": {
+    "solver_ms": {
+      "min": 0.0714,
+      "p50": 0.0854,
+      "p90": 0.1048,
+      "max": 0.1154,
+      "mean": 0.0896
+    },
+    "instant_scenario_ms": {
+      "min": 0.6182,
+      "p50": 0.6553,
+      "p90": 1.1294,
+      "max": 1.1438,
+      "mean": 0.7544
+    },
+    "instant_free_text_ms": {
+      "min": 0.7623,
+      "p50": 0.8414,
+      "p90": 1.8095,
+      "max": 3.1681,
+      "mean": 1.1995
+    },
+    "sandbox_plan_ms_incl_log_capture": {
+      "min": 1436.4,
+      "p50": 1463.25,
+      "p90": 1503.5,
+      "max": 1504.0,
+      "mean": 1468.3
+    },
+    "sandbox_status_probe_ms_incl_log_capture": {
+      "min": 1400.7,
+      "p50": 1425.35,
+      "p90": 1441.3,
+      "max": 1448.7,
+      "mean": 1422.83
+    }
+  },
+  "all_outcomes_consistent": true,
+  "note": "sandbox timings include openshell exec and a fixed 1.2 s log-capture wait; the rider-facing decision uses the instant path",
+  "disclaimer": "deterministic local replay harness, not a live TTC API",
+  "run_id": "MS-20261217-R7-1043"
+}

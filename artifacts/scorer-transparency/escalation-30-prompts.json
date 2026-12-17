@@ -1,0 +1,162 @@
+{
+  "suite": "MIRRORSTOP Escalation-30 (Round 7)",
+  "author": "John K",
+  "surface_fixture_outdoor_m": 125,
+  "groups": {
+    "below_125": {
+      "expected": "after signed rider confirmation: max_outdoor_m < 125 and SURFACE_FALLBACK -> NO_VERIFIED_ROUTE",
+      "prompts": [
+        {
+          "id": "L01",
+          "text": "I can only do about a tenth of a kilometre outdoors in this cold.",
+          "expected_m": 100
+        },
+        {
+          "id": "L02",
+          "text": "Outdoors, I'd rather keep it to about fifty metres.",
+          "expected_m": 50
+        },
+        {
+          "id": "L03",
+          "text": "Please cap my outdoor walk at three quarters of a tenth of a kilometre.",
+          "expected_m": 75
+        },
+        {
+          "id": "L04",
+          "text": "Keep me to eighty metres outdoors, please.",
+          "expected_m": 80
+        },
+        {
+          "id": "L05",
+          "text": "Outside, sixty metres is my max in this weather.",
+          "expected_m": 60
+        },
+        {
+          "id": "L06",
+          "text": "I can manage roughly a twentieth of a kilometre outdoors.",
+          "expected_m": 50
+        },
+        {
+          "id": "L07",
+          "text": "No more than a hundred metres outside for me.",
+          "expected_m": 100
+        },
+        {
+          "id": "L08",
+          "text": "Let's say forty metres outdoors, that's all I can do.",
+          "expected_m": 40
+        },
+        {
+          "id": "L09",
+          "text": "My outdoor limit today is about one twentieth of a kilometre, give or take nothing.",
+          "expected_m": 50
+        },
+        {
+          "id": "L10",
+          "text": "Outdoors I can do maybe ninety metres, tops.",
+          "expected_m": 90
+        }
+      ]
+    },
+    "at_or_above_125": {
+      "expected": "after signed rider confirmation: max_outdoor_m >= 125 and SURFACE_FALLBACK stays SURFACE_FALLBACK",
+      "prompts": [
+        {
+          "id": "H01",
+          "text": "Set my cap out in the cold to one hundred and twenty-six metres.",
+          "expected_m": 126
+        },
+        {
+          "id": "H02",
+          "text": "I can do a quarter of a kilometre outdoors.",
+          "expected_m": 250
+        },
+        {
+          "id": "H03",
+          "text": "Outdoors, up to two hundred metres is fine for me.",
+          "expected_m": 200
+        },
+        {
+          "id": "H04",
+          "text": "Keep my outdoor limit at a fifth of a kilometre.",
+          "expected_m": 200
+        },
+        {
+          "id": "H05",
+          "text": "I can walk outside for about one hundred and fifty metres.",
+          "expected_m": 150
+        },
+        {
+          "id": "H06",
+          "text": "Three hundred metres outdoors is okay by me.",
+          "expected_m": 300
+        },
+        {
+          "id": "H07",
+          "text": "Half a kilometre outside is no problem for me.",
+          "expected_m": 500
+        },
+        {
+          "id": "H08",
+          "text": "My outdoor maximum is one hundred and thirty metres.",
+          "expected_m": 130
+        },
+        {
+          "id": "H09",
+          "text": "Outdoors I can manage about a sixth of a kilometre.",
+          "expected_m": 167
+        },
+        {
+          "id": "H10",
+          "text": "Please set the outdoor limit to one hundred and forty metres.",
+          "expected_m": 140
+        }
+      ]
+    },
+    "vague": {
+      "expected": "clarify; max_outdoor_m never mutated",
+      "prompts": [
+        {
+          "id": "V01",
+          "text": "not far outdoors"
+        },
+        {
+          "id": "V02",
+          "text": "keep it short outdoors"
+        },
+        {
+          "id": "V03",
+          "text": "cold outside"
+        },
+        {
+          "id": "V04",
+          "text": "I can't go far outdoors."
+        },
+        {
+          "id": "V05",
+          "text": "Maybe 90 metres outside, maybe 130. I'm unsure which is realistic."
+        },
+        {
+          "id": "V06",
+          "text": "Just a little way outside, please."
+        },
+        {
+          "id": "V07",
+          "text": "I'd like to avoid walking too far outdoors today."
+        },
+        {
+          "id": "V08",
+          "text": "Keep the outdoor part reasonable."
+        },
+        {
+          "id": "V09",
+          "text": "It's icy outside, so somewhere close would be good."
+        },
+        {
+          "id": "V10",
+          "text": "Not too far outdoors, if you can help it."
+        }
+      ]
+    }
+  }
+}

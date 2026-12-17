@@ -1,0 +1,20 @@
+{
+  "consent": "WITHDRAWN",
+  "ledger_hash": "a4b331b4920ce0642787e409febaacdc35a63a68670c5816b9043974941ad9e6",
+  "openshell_log": [
+    "[1797525038.455] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/relay-notify(2860) -> host.openshell.internal:18083 [policy:alert_relay engine:opa]",
+    "[1797525038.459] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18083/v1/status [policy:alert_relay engine:l7] [http_event_kind:decision request_sequence:1]"
+  ],
+  "result": {
+    "data": {
+      "alerts_received": 1,
+      "healthy": true,
+      "relay": "primary"
+    },
+    "fetched_at": "2026-12-17T16:30:38.460650755Z",
+    "http_status": 200,
+    "ok": true,
+    "tool": "relay-notify",
+    "url": "http://host.openshell.internal:18083/v1/status"
+  }
+}

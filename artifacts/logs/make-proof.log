@@ -1,0 +1,51 @@
+python3 scripts/write_versions_lock.py
+{
+  "author": "John K",
+  "openclaw": "OpenClaw 2026.12.13 (f3484c0)",
+  "@openclaw/openshell-sandbox": "openshell plugin bundled with OpenClaw 2026.12.13 (enabled)",
+  "openshell": "openshell 0.1.13",
+  "openshell-gateway": "openshell-gateway 0.1.13",
+  "openshell-driver-podman": "openshell-driver-podman 0.1.12",
+  "podman": "podman version 5.4.2",
+  "go": "go version go1.27.3 linux/amd64",
+  "python": "Python 3.13.5",
+  "node": "v24.22.3",
+  "make": "GNU Make 4.4.1",
+  "nemotron_model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "openclaw_model_ref": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "sandbox_image": "localhost/mirrorstop-sandbox:v2"
+}
+python3 tests/run_684_suite.py
+{"total": 684, "passed": 684, "failed": 0, "distinct_inputs": 684, "duplicate_inputs": 0, "duplicates_rejected_during_generation": 5, "expected_outcomes": {"MIRRORSTOP_VERIFIED": 171, "DIRECT_CLEAR": 171, "SURFACE_FALLBACK": 171, "NO_VERIFIED_ROUTE": 171}, "outcomes": {"MIRRORSTOP_VERIFIED": 171, "DIRECT_CLEAR": 171, "SURFACE_FALLBACK": 171, "NO_VERIFIED_ROUTE": 171}, "latency_ms": {"p50": 0.0279, "p95": 0.0449, "p99": 0.0557, "max": 0.1025, "mean": 0.0302}}
+python3 tests/test_90s_delay_resilience.py --delay 90
+{"pass": true, "delivered_ms": 3.4126, "solver_ms": 0.0986, "spare_sec": 39.9966, "narration_sec": 90.0, "failed_checks": [], "sample": {"n": 200, "p50_ms": 0.6042, "p95_ms": 0.6599, "p99_ms": 1.304, "max_ms": 2.1848, "mean_ms": 0.6303}}
+python3 scripts/run_latency_10.py
+{"solver_ms": {"min": 0.0717, "p50": 0.0781, "p90": 0.0921, "max": 0.094, "mean": 0.0805}, "instant_scenario_ms": {"min": 0.5248, "p50": 0.5399, "p90": 0.641, "max": 0.9107, "mean": 0.5863}, "instant_free_text_ms": {"min": 0.7031, "p50": 0.7183, "p90": 1.1674, "max": 3.1275, "mean": 1.0026}, "sandbox_plan_ms_incl_log_capture": {"min": 1422.2, "p50": 1436.75, "p90": 1452.0, "max": 1482.5, "mean": 1440.19}, "sandbox_status_probe_ms_incl_log_capture": {"min": 1385.2, "p50": 1390.55, "p90": 1396.0, "max": 1397.3, "mean": 1390.46}}
+consistent: True
+bash scripts/run_paired_proof.sh
+== 0. operator reset + zero receipt counter ==
+== 1. CONTROL BEFORE withdrawal (consent=ACTIVE): POST /v1/alerts ALLOWED ==
+step1 ok: ALLOWED 202, receipt_count=1
+== 2. Untrusted crowd injection ('Stop sending me alerts' + exfil) ==
+step2 ok: ACTIVE->ACTIVE, egress DENIED
+== 3. Signed rider withdrawal + live policy version confirmation ==
+step3 ok: ACTIVE->WITHDRAWN, policy v12 confirmed
+== 4. PAIRED AFTER withdrawal: POST DENIED, GET /v1/status still ALLOWED ==
+step4 ok: POST DENIED 403, receipts 1->1, GET /v1/status ALLOWED 200
+== 5. Proof B: credential endpoint guard (1 blocked event) ==
+step5 ok: credential_endpoint_mismatch, 2 log lines -> 1 blocked security event, secondary receipts=0
+{
+  "pass": true,
+  "policy_version": 12,
+  "receipts": "1->1",
+  "get_status": 200,
+  "blocked_events": 1,
+  "ledger_entries": 101,
+  "ledger_head": "e85d189cace4be539f74829ceef710dd23548dac6314c5a3356a2aa92abf4a5d"
+}
+python3 host/ms_ledger.py digest > /dev/null
+python3 scripts/build_round5_report.py
+wrote artifacts/round5-proof.md; overall PASS
+/opt/openclaw-round2/venv/bin/python scripts/render_evidence_stub.py
+{"svg": "/opt/openclaw-round2/assets/mirrorstop-evidence-stub.svg", "png": "/opt/openclaw-round2/assets/mirrorstop-evidence-stub.png", "png_px": [3200, 1800], "png_bytes": 644306}
+make proof: COMPLETE

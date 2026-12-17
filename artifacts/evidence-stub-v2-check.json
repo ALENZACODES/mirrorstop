@@ -1,0 +1,362 @@
+{
+  "text_elements": 38,
+  "overlaps": [],
+  "outside_panel": [],
+  "unknown_tokens": [],
+  "relabels_present": {
+    "PROOF A \u00b7 R7-1043": true,
+    "Local decision 3.68 ms \u00b7 Window 40 s": true,
+    "POST 202 \u2192 403": true,
+    "Receipts 0 \u2192 1 \u2192 1": true,
+    "PROOF B \u00b7 AFTER TEST RESET": true
+  },
+  "boxes": [
+    {
+      "text": "MIRRORSTOP",
+      "box": [
+        126.5,
+        90.0,
+        542.0,
+        126.5
+      ]
+    },
+    {
+      "text": "EVIDENCE STUB \u00b7 NVIDIA OPENSHELL PAIRED-CONTROL PROOF \u00b7 MS-20261217-R7-1043",
+      "box": [
+        131.0,
+        147.0,
+        939.5,
+        158.0
+      ]
+    },
+    {
+      "text": "CONSENT",
+      "box": [
+        130.5,
+        211.5,
+        211.5,
+        222.0
+      ]
+    },
+    {
+      "text": "ACTIVE \u2192 WITHDRAWN",
+      "box": [
+        430.5,
+        206.5,
+        655.0,
+        222.0
+      ]
+    },
+    {
+      "text": "ACTIVE POLICY VERSION",
+      "box": [
+        130.0,
+        256.5,
+        345.5,
+        267.0
+      ]
+    },
+    {
+      "text": "v10  (submitted = loaded = queried)",
+      "box": [
+        431.0,
+        249.5,
+        854.5,
+        270.5
+      ]
+    },
+    {
+      "text": "POLICY HASH",
+      "box": [
+        131.0,
+        301.5,
+        246.0,
+        312.0
+      ]
+    },
+    {
+      "text": "rev eaf25e78b915 \u00b7 effective 06f72fed5c9e1d7b\u2026",
+      "box": [
+        432.0,
+        295.5,
+        1008.0,
+        312.0
+      ]
+    },
+    {
+      "text": "POST /v1/alerts",
+      "box": [
+        131.0,
+        346.0,
+        264.5,
+        358.0
+      ]
+    },
+    {
+      "text": "202 accepted \u2192 403 policy_denied",
+      "box": [
+        431.0,
+        340.5,
+        831.0,
+        360.5
+      ]
+    },
+    {
+      "text": "GET /v1/status",
+      "box": [
+        130.5,
+        391.0,
+        256.0,
+        403.0
+      ]
+    },
+    {
+      "text": "200 OK (still allowed)",
+      "box": [
+        431.0,
+        384.0,
+        703.5,
+        404.0
+      ]
+    },
+    {
+      "text": "RELAY RECEIPTS",
+      "box": [
+        131.0,
+        436.5,
+        273.5,
+        447.0
+      ]
+    },
+    {
+      "text": "0 \u2192 1 \u2192 1",
+      "box": [
+        431.5,
+        431.5,
+        542.0,
+        447.0
+      ]
+    },
+    {
+      "text": "MS-LEDGER",
+      "box": [
+        131.0,
+        481.5,
+        230.0,
+        492.0
+      ]
+    },
+    {
+      "text": "44 entries \u00b7 CHAIN VALID",
+      "box": [
+        431.5,
+        475.5,
+        730.5,
+        492.0
+      ]
+    },
+    {
+      "text": "SOLVER SUITE",
+      "box": [
+        130.5,
+        526.5,
+        252.0,
+        537.0
+      ]
+    },
+    {
+      "text": "684/684 distinct \u00b7 0 duplicates \u00b7 171\u00d74",
+      "box": [
+        431.0,
+        519.5,
+        919.0,
+        540.5
+      ]
+    },
+    {
+      "text": "LOCAL DECISION",
+      "box": [
+        131.0,
+        571.5,
+        274.5,
+        582.0
+      ]
+    },
+    {
+      "text": "Local decision 3.68 ms \u00b7 Window 40 s",
+      "box": [
+        432.0,
+        565.5,
+        882.0,
+        582.0
+      ]
+    },
+    {
+      "text": "PROOF A \u00b7 R7-1043",
+      "box": [
+        1248.5,
+        104.0,
+        1451.5,
+        116.0
+      ]
+    },
+    {
+      "text": "same POST /v1/alerts, twice",
+      "box": [
+        1237.5,
+        132.0,
+        1462.0,
+        146.0
+      ]
+    },
+    {
+      "text": "POST 202 \u2192 403",
+      "box": [
+        1213.0,
+        224.0,
+        1485.0,
+        247.0
+      ]
+    },
+    {
+      "text": "CONSENT \u00b7 WITHDRAWN",
+      "box": [
+        1243.5,
+        314.0,
+        1455.5,
+        324.0
+      ]
+    },
+    {
+      "text": "v10",
+      "box": [
+        1290.0,
+        340.5,
+        1407.5,
+        394.5
+      ]
+    },
+    {
+      "text": "Receipts 0 \u2192 1 \u2192 1",
+      "box": [
+        1243.5,
+        418.0,
+        1456.5,
+        437.5
+      ]
+    },
+    {
+      "text": "GET /v1/status \u00b7 200 OK",
+      "box": [
+        1247.5,
+        449.5,
+        1452.5,
+        463.5
+      ]
+    },
+    {
+      "text": "ms-ledger head",
+      "box": [
+        1285.0,
+        553.0,
+        1414.5,
+        564.5
+      ]
+    },
+    {
+      "text": "0ccee9d5f4144ba0ce43ea4379922edf",
+      "box": [
+        1230.5,
+        574.5,
+        1469.0,
+        584.0
+      ]
+    },
+    {
+      "text": "7c771542ee34e0200fdbdb71df04ac02",
+      "box": [
+        1230.5,
+        592.5,
+        1469.0,
+        602.0
+      ]
+    },
+    {
+      "text": "PROOF B \u00b7 AFTER TEST RESET",
+      "box": [
+        111.0,
+        719.0,
+        488.0,
+        734.0
+      ]
+    },
+    {
+      "text": "consent reset to ACTIVE by a ledgered host operator step, then the credential guard is tested",
+      "box": [
+        110.5,
+        751.0,
+        729.5,
+        764.5
+      ]
+    },
+    {
+      "text": "credential_endpoint_mismatch \u00b7 1 blocked event",
+      "box": [
+        111.5,
+        787.0,
+        770.5,
+        810.0
+      ]
+    },
+    {
+      "text": "authorized relay 202 accepted",
+      "box": [
+        1195.0,
+        720.5,
+        1488.5,
+        736.5
+      ]
+    },
+    {
+      "text": "secondary endpoint 403 \u00b7 FINDING:BLOCKED",
+      "box": [
+        1083.0,
+        756.5,
+        1488.5,
+        772.5
+      ]
+    },
+    {
+      "text": "2 raw log lines \u2192 1 event \u00b7 secondary receipts 0",
+      "box": [
+        1059.0,
+        794.0,
+        1488.5,
+        808.5
+      ]
+    },
+    {
+      "text": "Same words. Different authority.  Telemetry: deterministic local replay harness, not a live TTC API.  HTTP 202 means accepted, not delivered.",
+      "box": [
+        70.5,
+        862.0,
+        928.5,
+        874.5
+      ]
+    },
+    {
+      "text": "\u00a9 2026 John K \u00b7 MS-20261217-R7-1043",
+      "box": [
+        1284.5,
+        862.0,
+        1529.0,
+        872.0
+      ]
+    }
+  ],
+  "run_id": "MS-20261217-R7-1043",
+  "png_size": [
+    3200,
+    1800
+  ]
+}

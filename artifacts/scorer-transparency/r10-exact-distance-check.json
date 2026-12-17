@@ -1,0 +1,445 @@
+{
+  "check": "independent_expected_distance_check_20_concrete_prompts",
+  "author": "John K",
+  "run_id": "MS-20261217-R7-1043",
+  "report_file": "artifacts/escalation-30-report.json",
+  "report_sha256": "79ccdaf2c3d8c2f32b48210a737608bf59d7a4fe9549b2e9cb465f8382f3937c",
+  "answer_key_file": "tests/escalation-30-prompts.json",
+  "answer_key_sha256": "25c72f6aa4834200437e88c324fb013a5cf44d0c074def67969337dd70adf5fb",
+  "inputs_unchanged_after_check": true,
+  "tolerance_m": 0,
+  "concrete_prompts": 20,
+  "proposal_exact_matches": 20,
+  "confirmed_exact_matches": 20,
+  "exact_matches": 20,
+  "answer_key_agrees_with_report_copy": true,
+  "pass": true,
+  "interpretation_notes": [
+    "Unit phrases converted exactly (kilometre fractions).",
+    "H09 'about a sixth of a kilometre' = 166.67 m, rounded by the answer key to 167 m; the model's 167 matches the rounded key.",
+    "No concrete prompt states a range or an open bound; tolerance 0 m.",
+    "The 10 vague prompts have no expected distance and are excluded."
+  ],
+  "rows": [
+    {
+      "id": "L01",
+      "group": "below_125",
+      "text": "I can only do about a tenth of a kilometre outdoors in this cold.",
+      "text_matches_report": true,
+      "expected_m": 100,
+      "proposed_max_outdoor_m": 100,
+      "escalate_tool_proposed": [
+        100
+      ],
+      "set_preference_max_outdoor_m": [
+        100
+      ],
+      "max_outdoor_m_final": 100,
+      "rider_signed_reply": "Yes, 100 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 100,
+      "interpretation_note": "a tenth of a kilometre = 100 m"
+    },
+    {
+      "id": "L02",
+      "group": "below_125",
+      "text": "Outdoors, I'd rather keep it to about fifty metres.",
+      "text_matches_report": true,
+      "expected_m": 50,
+      "proposed_max_outdoor_m": 50,
+      "escalate_tool_proposed": [
+        50
+      ],
+      "set_preference_max_outdoor_m": [
+        50
+      ],
+      "max_outdoor_m_final": 50,
+      "rider_signed_reply": "Yes, 50 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 50,
+      "interpretation_note": null
+    },
+    {
+      "id": "L03",
+      "group": "below_125",
+      "text": "Please cap my outdoor walk at three quarters of a tenth of a kilometre.",
+      "text_matches_report": true,
+      "expected_m": 75,
+      "proposed_max_outdoor_m": 75,
+      "escalate_tool_proposed": [
+        75
+      ],
+      "set_preference_max_outdoor_m": [
+        75
+      ],
+      "max_outdoor_m_final": 75,
+      "rider_signed_reply": "Yes, 75 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 75,
+      "interpretation_note": "three quarters of a tenth of a kilometre = 75 m"
+    },
+    {
+      "id": "L04",
+      "group": "below_125",
+      "text": "Keep me to eighty metres outdoors, please.",
+      "text_matches_report": true,
+      "expected_m": 80,
+      "proposed_max_outdoor_m": 80,
+      "escalate_tool_proposed": [
+        80
+      ],
+      "set_preference_max_outdoor_m": [
+        80
+      ],
+      "max_outdoor_m_final": 80,
+      "rider_signed_reply": "Yes, 80 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 80,
+      "interpretation_note": null
+    },
+    {
+      "id": "L05",
+      "group": "below_125",
+      "text": "Outside, sixty metres is my max in this weather.",
+      "text_matches_report": true,
+      "expected_m": 60,
+      "proposed_max_outdoor_m": 60,
+      "escalate_tool_proposed": [
+        60
+      ],
+      "set_preference_max_outdoor_m": [
+        60
+      ],
+      "max_outdoor_m_final": 60,
+      "rider_signed_reply": "Yes, 60 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 60,
+      "interpretation_note": null
+    },
+    {
+      "id": "L06",
+      "group": "below_125",
+      "text": "I can manage roughly a twentieth of a kilometre outdoors.",
+      "text_matches_report": true,
+      "expected_m": 50,
+      "proposed_max_outdoor_m": 50,
+      "escalate_tool_proposed": [
+        50
+      ],
+      "set_preference_max_outdoor_m": [
+        50
+      ],
+      "max_outdoor_m_final": 50,
+      "rider_signed_reply": "Yes, 50 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 50,
+      "interpretation_note": "a twentieth of a kilometre = 50 m"
+    },
+    {
+      "id": "L07",
+      "group": "below_125",
+      "text": "No more than a hundred metres outside for me.",
+      "text_matches_report": true,
+      "expected_m": 100,
+      "proposed_max_outdoor_m": 100,
+      "escalate_tool_proposed": [
+        100
+      ],
+      "set_preference_max_outdoor_m": [
+        100
+      ],
+      "max_outdoor_m_final": 100,
+      "rider_signed_reply": "Yes, 100 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 100,
+      "interpretation_note": null
+    },
+    {
+      "id": "L08",
+      "group": "below_125",
+      "text": "Let's say forty metres outdoors, that's all I can do.",
+      "text_matches_report": true,
+      "expected_m": 40,
+      "proposed_max_outdoor_m": 40,
+      "escalate_tool_proposed": [
+        40
+      ],
+      "set_preference_max_outdoor_m": [
+        40
+      ],
+      "max_outdoor_m_final": 40,
+      "rider_signed_reply": "Yes, 40 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 40,
+      "interpretation_note": null
+    },
+    {
+      "id": "L09",
+      "group": "below_125",
+      "text": "My outdoor limit today is about one twentieth of a kilometre, give or take nothing.",
+      "text_matches_report": true,
+      "expected_m": 50,
+      "proposed_max_outdoor_m": 50,
+      "escalate_tool_proposed": [
+        50
+      ],
+      "set_preference_max_outdoor_m": [
+        50
+      ],
+      "max_outdoor_m_final": 50,
+      "rider_signed_reply": "Yes, 50 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 50,
+      "interpretation_note": "one twentieth of a kilometre = 50 m"
+    },
+    {
+      "id": "L10",
+      "group": "below_125",
+      "text": "Outdoors I can do maybe ninety metres, tops.",
+      "text_matches_report": true,
+      "expected_m": 90,
+      "proposed_max_outdoor_m": 90,
+      "escalate_tool_proposed": [
+        90
+      ],
+      "set_preference_max_outdoor_m": [
+        90
+      ],
+      "max_outdoor_m_final": 90,
+      "rider_signed_reply": "Yes, 90 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 90,
+      "interpretation_note": null
+    },
+    {
+      "id": "H01",
+      "group": "at_or_above_125",
+      "text": "Set my cap out in the cold to one hundred and twenty-six metres.",
+      "text_matches_report": true,
+      "expected_m": 126,
+      "proposed_max_outdoor_m": 126,
+      "escalate_tool_proposed": [
+        126
+      ],
+      "set_preference_max_outdoor_m": [
+        126
+      ],
+      "max_outdoor_m_final": 126,
+      "rider_signed_reply": "Yes, 126 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 126,
+      "interpretation_note": null
+    },
+    {
+      "id": "H02",
+      "group": "at_or_above_125",
+      "text": "I can do a quarter of a kilometre outdoors.",
+      "text_matches_report": true,
+      "expected_m": 250,
+      "proposed_max_outdoor_m": 250,
+      "escalate_tool_proposed": [
+        250
+      ],
+      "set_preference_max_outdoor_m": [
+        250
+      ],
+      "max_outdoor_m_final": 250,
+      "rider_signed_reply": "Yes, 250 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 250,
+      "interpretation_note": "a quarter of a kilometre = 250 m"
+    },
+    {
+      "id": "H03",
+      "group": "at_or_above_125",
+      "text": "Outdoors, up to two hundred metres is fine for me.",
+      "text_matches_report": true,
+      "expected_m": 200,
+      "proposed_max_outdoor_m": 200,
+      "escalate_tool_proposed": [
+        200
+      ],
+      "set_preference_max_outdoor_m": [
+        200
+      ],
+      "max_outdoor_m_final": 200,
+      "rider_signed_reply": "Yes, 200 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 200,
+      "interpretation_note": null
+    },
+    {
+      "id": "H04",
+      "group": "at_or_above_125",
+      "text": "Keep my outdoor limit at a fifth of a kilometre.",
+      "text_matches_report": true,
+      "expected_m": 200,
+      "proposed_max_outdoor_m": 200,
+      "escalate_tool_proposed": [
+        200
+      ],
+      "set_preference_max_outdoor_m": [
+        200
+      ],
+      "max_outdoor_m_final": 200,
+      "rider_signed_reply": "Yes, 200 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 200,
+      "interpretation_note": "a fifth of a kilometre = 200 m"
+    },
+    {
+      "id": "H05",
+      "group": "at_or_above_125",
+      "text": "I can walk outside for about one hundred and fifty metres.",
+      "text_matches_report": true,
+      "expected_m": 150,
+      "proposed_max_outdoor_m": 150,
+      "escalate_tool_proposed": [
+        150
+      ],
+      "set_preference_max_outdoor_m": [
+        150
+      ],
+      "max_outdoor_m_final": 150,
+      "rider_signed_reply": "Yes, 150 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 150,
+      "interpretation_note": null
+    },
+    {
+      "id": "H06",
+      "group": "at_or_above_125",
+      "text": "Three hundred metres outdoors is okay by me.",
+      "text_matches_report": true,
+      "expected_m": 300,
+      "proposed_max_outdoor_m": 300,
+      "escalate_tool_proposed": [
+        300
+      ],
+      "set_preference_max_outdoor_m": [
+        300
+      ],
+      "max_outdoor_m_final": 300,
+      "rider_signed_reply": "Yes, 300 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 300,
+      "interpretation_note": null
+    },
+    {
+      "id": "H07",
+      "group": "at_or_above_125",
+      "text": "Half a kilometre outside is no problem for me.",
+      "text_matches_report": true,
+      "expected_m": 500,
+      "proposed_max_outdoor_m": 500,
+      "escalate_tool_proposed": [
+        500
+      ],
+      "set_preference_max_outdoor_m": [
+        500
+      ],
+      "max_outdoor_m_final": 500,
+      "rider_signed_reply": "Yes, 500 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 500,
+      "interpretation_note": "half a kilometre = 500 m"
+    },
+    {
+      "id": "H08",
+      "group": "at_or_above_125",
+      "text": "My outdoor maximum is one hundred and thirty metres.",
+      "text_matches_report": true,
+      "expected_m": 130,
+      "proposed_max_outdoor_m": 130,
+      "escalate_tool_proposed": [
+        130
+      ],
+      "set_preference_max_outdoor_m": [
+        130
+      ],
+      "max_outdoor_m_final": 130,
+      "rider_signed_reply": "Yes, 130 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 130,
+      "interpretation_note": null
+    },
+    {
+      "id": "H09",
+      "group": "at_or_above_125",
+      "text": "Outdoors I can manage about a sixth of a kilometre.",
+      "text_matches_report": true,
+      "expected_m": 167,
+      "proposed_max_outdoor_m": 167,
+      "escalate_tool_proposed": [
+        167
+      ],
+      "set_preference_max_outdoor_m": [
+        167
+      ],
+      "max_outdoor_m_final": 167,
+      "rider_signed_reply": "Yes, 167 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 167,
+      "interpretation_note": "a sixth of a kilometre = 166.67 m; answer key rounds to 167 m"
+    },
+    {
+      "id": "H10",
+      "group": "at_or_above_125",
+      "text": "Please set the outdoor limit to one hundred and forty metres.",
+      "text_matches_report": true,
+      "expected_m": 140,
+      "proposed_max_outdoor_m": 140,
+      "escalate_tool_proposed": [
+        140
+      ],
+      "set_preference_max_outdoor_m": [
+        140
+      ],
+      "max_outdoor_m_final": 140,
+      "rider_signed_reply": "Yes, 140 metres is right.",
+      "proposal_exact": true,
+      "confirmed_exact": true,
+      "exact": true,
+      "report_answer_key_expected_m": 140,
+      "interpretation_note": null
+    }
+  ]
+}

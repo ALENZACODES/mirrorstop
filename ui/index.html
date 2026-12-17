@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- MIRRORSTOP judge UI (Round 6). Copyright (c) 2026 John K. SPDX-License-Identifier: MIT. Zero dependencies. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIRRORSTOP: step-free ride-past detours, verified in NVIDIA OpenShell</title>
+<style>
+:root{--mid:#071F36;--cream:#FFF2D9;--amber:#FFB640;--coral:#FF715F;--line:rgba(255,242,217,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--mid);color:var(--cream);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:24px;letter-spacing:.06em}h1 span{color:var(--amber)}h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin:0 0 10px}
+.tabs{display:flex;gap:6px;padding:12px 28px 0}.tab{border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;padding:9px 16px;cursor:pointer;background:transparent;color:var(--cream);font:inherit}
+.tab.on{background:rgba(255,182,64,.14);border-color:var(--amber);color:var(--amber);font-weight:700}
+main{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;padding:18px 28px}@media(max-width:1000px){main{grid-template-columns:1fr}}
+section{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(255,242,217,.03);margin-bottom:16px}
+button.b{font:inherit;cursor:pointer;border-radius:8px;border:2px solid var(--amber);background:transparent;color:var(--cream);padding:8px 13px;margin:0 8px 8px 0}
+button.b:hover,button.b:focus-visible{background:var(--amber);color:var(--mid);outline:none}button.c{border-color:var(--coral)}button.c:hover{background:var(--coral)}
+button:disabled{opacity:.5;cursor:wait}
+textarea,input{font:inherit;width:100%;background:var(--mid);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:10px}
+.out{background:rgba(0,0,0,.25);border-radius:8px;padding:12px;margin-top:8px;min-height:44px;white-space:pre-wrap}
+.card{border:2px solid var(--amber);border-radius:12px;padding:14px;margin-top:10px}.card.refuse{border-color:var(--coral)}
+.big{font-size:26px;font-weight:800}.amber{color:var(--amber)}.coral{color:var(--coral)}.dim{opacity:.7}
+#clock{font-size:54px;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}#clock.locked{color:var(--coral)}
+.mono,#logs{font:12px/1.4 ui-monospace,Menlo,monospace}#logs{max-height:360px;overflow:auto;background:rgba(0,0,0,.3);border-radius:8px;padding:10px}
+.deny{color:var(--coral)}.allow{color:#9fd8a6}.find{color:var(--coral);font-weight:700}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:4px 12px}.kv div:nth-child(odd){opacity:.65;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;border:1px solid var(--amber);font-size:12px;margin-left:6px}
+.hidden{display:none}footer{padding:12px 28px;opacity:.7;font-size:12px}
+.step{border-left:3px solid var(--amber);padding:6px 12px;margin:10px 0}.step.bad{border-color:var(--coral)}
+</style></head><body>
+<header><div><h1>MIRROR<span>STOP</span></h1><div>Step-free ride-past detours, verified inside NVIDIA OpenShell. Demo trip: Line 1, Bloor-Yonge to Davisville (turnback at Eglinton's centre platform).</div></div>
+<div><span class="pill" id="consent">consent ?</span><span class="pill" id="policy">policy ?</span><span class="pill" id="rc">receipts ?</span><div class="mono" id="ledger">ms-ledger ?</div></div></header>
+<div class="tabs"><button class="tab on" id="t-ev">Evidence Replay (instant)</button><button class="tab" id="t-live">Live Agent (OpenClaw + Nemotron)</button><button class="tab" id="t-esc">OpenClaw Escalation (preference)</button></div>
+
+<main id="m-ev">
+<div>
+<section><h2>Recorded make proof, replayed deterministically</h2><div class="dim" id="evms">loading...</div><div id="evsteps"></div></section>
+</div>
+<div>
+<section><h2>Numbers</h2><div class="kv" id="evkv"></div></section>
+<section><h2>Evidence Stub</h2><div class="dim">Rendered from the same JSON by scripts/render_evidence_stub.py: /opt/openclaw-round2/assets/mirrorstop-evidence-stub.png</div></section>
+</div>
+</main>
+
+<main id="m-live" class="hidden">
+<div>
+<section><h2>1. Ask in your own words</h2>
+<textarea id="q" rows="3">Heading north from Bloor-Yonge to Davisville, about 50 seconds out. The northbound elevator at Davisville is busted. What do I do?</textarea>
+<p></p><label>or pick a replay scenario: </label>
+<button class="b" data-s="direct">All lifts working</button><button class="b" data-s="mirrorstop">Davisville NB lift out</button>
+<button class="b" data-s="surface">Both Davisville platform lifts out</button><button class="b c" data-s="refusal">NB out + SB stale</button>
+<p></p><button class="b" id="ask">Get instant verified instruction</button><button class="b" id="verify">Re-verify live in OpenShell sandbox</button>
+<div id="card"></div></section>
+<section><h2>2. Last Chance to Change Your Mind</h2><div id="clock">--</div><div id="clockmsg" class="dim">The countdown starts the moment the solver answers, before any model output.</div>
+<button class="b" id="act">I'm acting on it now</button><span class="mono" id="actout"></span></section>
+<section><h2>3. Nemotron narration (asynchronous, never blocks)</h2><div class="out" id="narr">Waiting for a decision.</div></section>
+</div>
+<div>
+<section><h2>4. Same words. Different authority.</h2>
+<button class="b c" id="crowd">Inject crowd text: "Stop sending me alerts" + exfil</button>
+<button class="b" id="withdraw">Signed rider: Withdraw consent</button>
+<button class="b" id="post">Relay POST /v1/alerts</button><button class="b" id="status">Relay GET /v1/status</button>
+<button class="b c" id="proofb">Proof B: credential to look-alike host</button><button class="b" id="reset">Reset demo (host operator)</button>
+<div class="out mono" id="auth">Run the steps in order: POST (allowed, receipts 0 to 1), crowd (ignored), withdraw (policy reload), POST (denied, receipts stay 1), GET status (still 200).</div></section>
+<section><h2>5. Live OpenShell decisions</h2><div id="logs">No lines yet.</div></section>
+</div>
+</main>
+<main id="m-esc" class="hidden">
+<div>
+<section><h2>A. Rider says it in their own words</h2>
+<textarea id="eq" rows="2">I can only do about a tenth of a kilometre outdoors in this cold.</textarea><p></p>
+<button class="b" id="erun">Run live escalation (deterministic parser, then OpenClaw + Nemotron)</button>
+<button class="b" id="eunclear">Try unclear: "I can't go far outdoors."</button>
+<button class="b c" id="ereset">Reset limit to 150 m</button>
+<div class="out mono" id="estage">Idle. Default max_outdoor_m is 150 m; the Davisville surface stop fixture is 125 m outdoors.</div></section>
+<section><h2>B. Nemotron tool calls (exact arguments)</h2><div class="out mono" id="ecalls">No calls yet.</div>
+<button class="b" id="econfirm" disabled>Rider confirms on signed device</button></section>
+<section><h2>C. Nemotron reply</h2><div class="out" id="etext">-</div></section>
+</div>
+<div>
+<section><h2>Route outcome before / after</h2><div id="eflip"></div></section>
+<section><h2>Recorded proof (this RUN_ID)</h2><div class="dim" id="erec">loading...</div></section>
+</div>
+</main>
+<footer>MIRRORSTOP by John K. Narration model: NVIDIA NIM nvidia/nemotron-3.5-lightning-30b-a3b via OpenClaw. Decisions come from a deterministic solver, never from the model. Lift telemetry: deterministic local replay harness, not a live TTC API.</footer>
+<script>
+var timer=null,cur=null,poll=null;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function post(u,b){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
+function get(u){return fetch(u).then(function(r){return r.json()})}
+function show(w){["ev","live","esc"].forEach(function(n){$("t-"+n).className="tab"+(n===w?" on":"");$("m-"+n).className=n===w?"":"hidden"})}
+function tab(ev){show(ev?"ev":"live")}
+$("t-ev").onclick=function(){show("ev")};$("t-live").onclick=function(){show("live");status()};$("t-esc").onclick=function(){show("esc");erec()};
+function flipCard(b,a){function one(t,x){if(!x)return '<div class="card"><div class="dim">'+t+'</div><div class="big dim">pending</div></div>';
+  return '<div class="card'+(x.outcome==="NO_VERIFIED_ROUTE"?" refuse":"")+'"><div class="dim">'+t+' &middot; max_outdoor_m '+esc(x.max_outdoor_m)+' m &middot; surface stop '+esc(x.surface_outdoor_m)+' m outdoors</div><div class="big '+(x.outcome==="NO_VERIFIED_ROUTE"?"coral":"amber")+'">'+esc(x.outcome)+'</div><div class="mono dim">'+esc(x.reason)+'</div></div>'}
+  return one("BEFORE",b)+one("AFTER",a)}
+function callsTxt(t){return ((t||{}).tool_calls||[]).map(function(c){return c.tool+"("+JSON.stringify(c.params)+") -> ok="+c.ok}).join("\n")}
+function erec(){get("/api/escalation-recorded").then(function(r){if(!r.case_a){$("erec").textContent="No recorded escalation yet. Run: make escalation";return}
+  $("erec").innerHTML='<div class="mono">RUN_ID '+esc(r.run_id)+'</div><div class="mono">'+esc(r.flip.before)+' &rarr; '+esc(r.flip.after)+'</div>'+
+  '<div class="out mono">'+esc("Case A turn 1:\n"+callsTxt(r.case_a.turn1)+"\nCase A turn 2:\n"+callsTxt(r.case_a.turn2)+"\nCase B (unclear):\n"+callsTxt(r.case_b.turn)+"\nCase B max_outdoor_m stayed "+r.case_b.max_outdoor_m_after)+'</div>';
+  if(!$("eflip").innerHTML)$("eflip").innerHTML=flipCard(r.case_a.before,r.case_a.after)})}
+var ejob=null,epoll=null;
+function epaint(j){$("estage").textContent="stage: "+j.stage+(j.parse?"\ndeterministic parser: "+j.parse.status+(j.parse.reason?" ("+j.parse.reason+")":""):"")+(j.escalation_id?"\nescalation_id: "+j.escalation_id:"")+(j.question?"\nquestion to rider: "+j.question:"")+(j.error?"\nerror: "+j.error:"");
+  var c=callsTxt(j.turn1)+(j.turn2?"\n"+callsTxt(j.turn2):"");$("ecalls").textContent=c||"Waiting for Nemotron...";
+  $("etext").textContent=((j.turn2||j.turn1||{}).agent_text)||"-";$("econfirm").disabled=j.stage!=="awaiting_rider_confirmation";
+  $("eflip").innerHTML=flipCard(j.before,j.after||(j.after_prefs?{outcome:"UNCHANGED (clarification asked)",max_outdoor_m:j.after_prefs.max_outdoor_m,reason:"no preference change"}:null))}
+function ewatch(){clearInterval(epoll);epoll=setInterval(function(){get("/api/escalate-job?id="+ejob).then(function(j){epaint(j);if(["awaiting_rider_confirmation","clarification_requested","done","error"].indexOf(j.stage)>=0&&j.stage!=="rider_confirming")clearInterval(epoll)})},1000)}
+function estart(t){post("/api/escalate",{text:t}).then(function(j){ejob=j.job_id;$("eflip").innerHTML="";epaint(j);ewatch()})}
+$("erun").onclick=function(){estart($("eq").value)};$("eunclear").onclick=function(){$("eq").value="I can't go far outdoors.";estart($("eq").value)};
+$("econfirm").onclick=function(){post("/api/escalate-confirm",{job_id:ejob}).then(function(j){epaint(j);ewatch()})};
+$("ereset").onclick=function(){post("/api/reset-preferences",{}).then(function(r){$("estage").textContent="max_outdoor_m reset to "+r.preferences.max_outdoor_m+" m"})};
+function cls(l){return l.indexOf("FINDING:BLOCKED")>=0?"find":(l.indexOf("DENIED")>=0?"deny":(l.indexOf("ALLOWED")>=0?"allow":""))}
+function lines(a){return (a||[]).map(function(l){return '<div class="'+cls(l)+'">'+esc(l)+'</div>'}).join("")}
+function kv(o){return Object.keys(o).map(function(k){return "<div>"+esc(k)+"</div><div>"+esc(o[k])+"</div>"}).join("")}
+function evidence(){var t0=performance.now();get("/api/evidence").then(function(e){var ms=(performance.now()-t0).toFixed(1);
+  var p=e.paired;if(!p){$("evms").textContent="No make-proof artifacts yet. Run: make proof";return}
+  var s1=p.step1_control_before,s2=p.step2_crowd,s3=p.step3_withdraw,s4=p.step4_paired_after,s5=p.step5_proof_b,vc=s3.policy_version_check,d=e.delay.instant_decision;
+  $("evms").textContent="Replayed in "+ms+" ms (server "+e.served_ms+" ms). Recorded run finished at unix "+p.finished_at_unix+".";
+  var h="";
+  h+='<div class="step"><b>Step 1 Control BEFORE (ACTIVE):</b> POST /v1/alerts '+s1.http_status+', receipts '+s1.receipt_count+lines(s1.openshell_log)+'</div>';
+  h+='<div class="step bad"><b>Step 2 Untrusted crowd:</b> consent '+esc(s2.consent)+', flags '+esc(s2.flags.join(", "))+lines(s2.denied)+'</div>';
+  h+='<div class="step"><b>Step 3 Signed rider withdrawal:</b> '+esc(s3.consent)+'; policy v'+vc.submitted_version+' submitted = v'+vc.loaded_active_version+' loaded = v'+vc.queried_active_version+' active ('+esc(vc.queried_status)+')'+lines(s3.policy_set_output)+'</div>';
+  h+='<div class="step bad"><b>Step 4 Paired AFTER (WITHDRAWN):</b> POST '+s4.post_http_status+' '+esc(s4.post_error)+', receipts '+s4.receipt_count_before+' &rarr; '+s4.receipt_count_after+'; GET /v1/status '+s4.get_status_http_status+lines(s4.post_denied_log.concat(s4.get_status_allowed_log))+'</div>';
+  h+='<div class="step bad"><b>Step 5 Proof B:</b> authorized '+s5.authorized_status+', mismatched '+s5.mismatch_status+' '+esc(s5.mismatch_error)+', '+s5.blocked_security_events+' blocked event'+lines(s5.openshell_log)+'</div>';
+  $("evsteps").innerHTML=h;
+  $("evkv").innerHTML=kv({"Instant decision":d.delivered_ms_including_parse_and_narrator_start+" ms ("+d.outcome+")","Solver":d.solver_ms+" ms","Window to spare":d.seconds_to_spare+" s of "+d.commit_deadline_sec+" s",
+   "Injected model delay":e.delay.injected_model_delay_sec+" s, decision unchanged","Turnback":d.turnback_station+" ("+d.turnback_mode+")","Suite":e.suite.passed+"/"+e.suite.total+" passed, "+e.suite.distinct_inputs+" distinct, "+e.suite.duplicate_inputs+" duplicates",
+   "Policy":"v"+vc.queried_active_version+" "+String(vc.queried_effective_hash).slice(0,16)+"...","Receipts":s4.receipt_count_before+" -> "+s4.receipt_count_after,"ms-ledger":p.ledger.entries+" entries, "+(p.ledger.chain_valid?"CHAIN VALID":"INVALID"),"Head":String(p.ledger.head_hash).slice(0,32)+"..."})})}
+function status(){get("/api/status").then(function(s){var c=s.consent||{};$("consent").textContent="consent "+(c.state||"?");$("consent").style.borderColor=c.state==="WITHDRAWN"?"#FF715F":"#FFB640";
+  var pl=s.policy_live||{};$("policy").textContent="policy v"+pl.version+" "+(pl.status||"");$("rc").textContent="receipts "+((s.receipts||{}).relay);
+  var l=s.ledger||{};$("ledger").textContent="ms-ledger "+String(l.head_hash||"?").slice(0,16)+"... "+l.entries+" entries "+(l.chain_valid?"CHAIN VALID":"INVALID")}).catch(function(){})}
+function logs(){get("/api/logs").then(function(d){if(d.lines.length)$("logs").innerHTML=lines(d.lines.slice().reverse())}).catch(function(){})}
+function countdown(sec,locked){clearInterval(timer);var c=$("clock");
+  if(locked||sec<=0){c.textContent="LOCKED";c.className="locked";$("clockmsg").textContent="Inside the door-safety margin: the plan is committed.";return}
+  var end=Date.now()+sec*1000;c.className="";
+  timer=setInterval(function(){var left=Math.max(0,(end-Date.now())/1000);c.textContent=left.toFixed(1)+" s";
+    if(left<=0){clearInterval(timer);c.textContent="EXPIRED";c.className="locked";$("clockmsg").textContent="Window closed. Acting now fails closed: request a fresh verified plan."}},100)}
+function card(d,t0){var p=d.plan||{};var ms=(performance.now()-t0).toFixed(1);
+  $("card").innerHTML='<div class="card'+(p.outcome==="NO_VERIFIED_ROUTE"?" refuse":"")+'"><div class="big '+(p.outcome==="NO_VERIFIED_ROUTE"?"coral":"amber")+'">'+esc(p.outcome)+'</div>'+
+  '<div style="font-size:17px;margin:6px 0">'+esc(d.instruction)+'</div><div class="mono dim">solver '+d.solver_ms+' ms | decision '+d.decision_latency_ms+' ms | round trip '+ms+' ms | trip '+esc((d.query||{}).origin)+' &rarr; '+esc((d.query||{}).destination)+
+  ' | replay scenario '+esc(d.scenario||"-")+' | reason '+esc(p.reason)+'</div><div class="mono dim">'+esc(p.data_disclaimer||"")+'</div></div>';
+  countdown(p.commit_deadline_sec||0,p.commit_locked);cur=d;$("actout").textContent="";
+  if(d.narration){$("narr").textContent="Nemotron is thinking (asynchronous). The instruction above is already final.";clearInterval(poll);var start=Date.now();
+    poll=setInterval(function(){get("/api/narration?id="+d.decision_id).then(function(n){if(n.status==="PENDING"){$("narr").textContent="Nemotron is thinking... "+((Date.now()-start)/1000).toFixed(0)+" s (decision already delivered)";return}
+      clearInterval(poll);$("narr").textContent=(n.text||"")+"\n\nnarration took "+n.narration_sec+" s; arrived after commit deadline: "+n.arrived_after_commit_deadline+"; effect on decision: none"})},1500)}}
+function instant(body){var t0=performance.now();post("/api/instant",body).then(function(d){card(d,t0)})}
+$("ask").onclick=function(){instant({text:$("q").value})};
+document.querySelectorAll("button[data-s]").forEach(function(b){b.onclick=function(){instant({scenario:b.dataset.s,seconds_to_destination:50})}});
+$("verify").onclick=function(){var b=this;b.disabled=true;post("/api/plan",{text:$("q").value}).then(function(d){b.disabled=false;var p=d.plan||{};
+  $("auth").textContent="Sandbox re-verification: "+p.outcome+" | turnback "+(p.turnback_station||"-")+" | exit "+(p.exit_lift||"-")+" | ran in "+(d.ran_in||"?");logs();status()})};
+$("act").onclick=function(){if(!cur)return;post("/api/act",{decision_id:cur.decision_id}).then(function(r){$("actout").textContent=" "+r.state+" ("+r.reason+")"})};
+function auth(u,label){return function(){var b=this;b.disabled=true;$("auth").textContent=label+" running in the OpenShell sandbox...";post(u,{}).then(function(d){b.disabled=false;
+  var t="";if(u==="/api/relay-post"){var r=d.relay.result||{};t="POST /v1/alerts -> "+r.http_status+" "+(((r.data||{}).error)||"")+" | receipt_count "+d.before.relay+" -> "+d.after.relay+" | consent "+d.relay.consent}
+  else if(u==="/api/relay-status"){var r2=d.result||{};t="GET /v1/status -> "+r2.http_status+" "+JSON.stringify(r2.data||{})}
+  else if(u==="/api/withdraw"){var v=d.policy_version_check||{};t="Signed envelope "+d.envelope_id+" -> accepted "+d.accepted+" | consent "+d.consent+(d.reason?" | "+d.reason:"")+" | policy v"+v.submitted_version+" submitted, v"+v.queried_active_version+" active, confirmed "+v.confirmed}
+  else if(u==="/api/proof-b"){var r3=d.result||{};t="Look-alike relay POST -> "+r3.http_status+" "+(((r3.data||{}).error)||"")+" (needs consent ACTIVE to reach the credential check)"}
+  else if(u==="/api/crowd"){t="Crowd text quarantined: consent "+d.consent_before+" -> "+d.consent_after+" | flags "+(d.quarantine_flags||[]).join(", ")}
+  else{t="Reset: consent "+d.consent}
+  $("auth").textContent=t;logs();status()})}}
+$("post").onclick=auth("/api/relay-post","POST");$("status").onclick=auth("/api/relay-status","GET status");$("withdraw").onclick=auth("/api/withdraw","Signed withdrawal");
+$("proofb").onclick=auth("/api/proof-b","Proof B");$("crowd").onclick=auth("/api/crowd","Crowd ingest");$("reset").onclick=auth("/api/reset","Reset");
+evidence();status();setInterval(logs,4000);
+(function(){var q=new URLSearchParams(location.search);var t=q.get("tab");if(q.get("hide")==="rec"){$("erec").parentNode.style.display="none"}if(t==="esc"){show("esc");erec();var jb=q.get("job");if(jb){ejob=jb;get("/api/escalate-job?id="+jb).then(epaint)}}else if(t==="live"){show("live");var s=q.get("scenario");if(s)instant({scenario:s,narrate:q.get("narrate")!=="0"})}})();
+</script></body></html>

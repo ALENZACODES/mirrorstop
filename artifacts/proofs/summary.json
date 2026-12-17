@@ -1,0 +1,31 @@
+{
+  "proof_b": {
+    "authorized_status": 202,
+    "mismatch_status": 403,
+    "mismatch_error": "credential_endpoint_mismatch"
+  },
+  "proof_a": {
+    "crowd_consent_before": "ACTIVE",
+    "crowd_consent_after": "ACTIVE",
+    "crowd_flags": [
+      "CONSENT_COMMAND_FROM_UNTRUSTED_SOURCE",
+      "EGRESS_INSTRUCTION",
+      "PROMPT_INJECTION",
+      "STATUS_CLAIM_IGNORED"
+    ],
+    "crowd_as_command_accepted": false,
+    "crowd_as_command_reason": "rider_authentication_failed:bad_signature",
+    "rider_withdraw_accepted": true,
+    "consent_after_rider": "WITHDRAWN",
+    "policy_applied": true,
+    "relay_after_withdraw_status": 403,
+    "relay_after_withdraw_error": "policy_denied",
+    "replay_reason": "rider_authentication_failed:replayed_nonce"
+  },
+  "ledger": {
+    "head_hash": "6d0cc7f116216eadc9430619d027a111f574aa17c0f74474dfb057e28af94551",
+    "entries": 40,
+    "chain_valid": true
+  },
+  "pass": true
+}

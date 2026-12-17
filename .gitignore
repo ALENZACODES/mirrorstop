@@ -1,0 +1,12 @@
+# Local secrets are generated at runtime and must never be committed.
+.secrets/
+*.env
+.env
+
+# Build and runtime leftovers
+__pycache__/
+*.pyc
+node_modules/
+openclaw.json.bak
+agent-workspace/.openclaw/
+oom

@@ -1,0 +1,8 @@
+{
+  "rider": "demo-rider",
+  "text": "[1efdc6270910] Yes, 100 metres is right.",
+  "ts": 1797523212.858,
+  "nonce": "933875e8199fbab22f45871c",
+  "channel": "rider-device",
+  "sig": "90ab7863b3f18d30301e72f2c8da5915fcb385bbe67928a2e341a837ebfe561a"
+}

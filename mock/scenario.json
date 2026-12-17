@@ -1,0 +1,14 @@
+{
+  "name": "davisville_both_platform_lifts_out",
+  "out": [
+    "DAVISVILLE_NB",
+    "DAVISVILLE_SB"
+  ],
+  "stale": [],
+  "unknown": [],
+  "planned_out": {},
+  "trip": {
+    "origin": "BLOOR_YONGE",
+    "destination": "DAVISVILLE"
+  }
+}

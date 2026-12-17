@@ -1,0 +1,576 @@
+{
+  "test": "late_clarification_expiry",
+  "run_id": "MS-20261217-R7-1043",
+  "author": "John K",
+  "deterministic": true,
+  "clock": "simulated, fixed T0",
+  "scenario": "surface (both Davisville platform lifts out, 125 m surface walk)",
+  "rider_message": "I can only do about a tenth of a kilometre outdoors in this cold.",
+  "isolated_state_dir": "/opt/openclaw-round2/scratch/r8/late-clarification-6j38f0n1",
+  "passed": 14,
+  "total": 14,
+  "pass": true,
+  "checks": [
+    {
+      "check": "start: both elevators out at default 150 m gives SURFACE_FALLBACK with a 40 s window",
+      "pass": true,
+      "detail": {
+        "issued": {
+          "issued": true,
+          "outcome": "SURFACE_FALLBACK",
+          "state": "COMMITTED",
+          "reason": "dual_platform_lift_outage",
+          "act_on": {
+            "state": "COMMITTED",
+            "outcome": "SURFACE_FALLBACK",
+            "reason": "acted_within_commit_window",
+            "seconds_to_spare": 40.0
+          },
+          "max_outdoor_m_used": 150,
+          "commit_deadline_sec": 40
+        },
+        "commit_deadline_sec": 40,
+        "surface_outdoor_m": 125
+      }
+    },
+    {
+      "check": "rider's ambiguous stricter limit parses as PARSE_UNKNOWN and escalates",
+      "pass": true,
+      "detail": {
+        "parse": {
+          "status": "PARSE_UNKNOWN",
+          "field": "max_outdoor_m",
+          "reason": "outdoor_limit_mentioned_without_explicit_number_and_unit",
+          "parser": "deterministic_numeric_unit",
+          "escalate_to": "openclaw+nvidia-nemotron"
+        },
+        "escalation_id": "34c3ba8ef4b7"
+      }
+    },
+    {
+      "check": "(a) inside the window, the unresolved limit HOLDS the route: old SURFACE_FALLBACK is not issued",
+      "pass": true,
+      "detail": {
+        "issued": false,
+        "outcome": "HOLD_AWAITING_CLARIFICATION",
+        "state": "AWAITING_CLARIFICATION",
+        "reason": "outdoor_limit_unresolved_old_limit_route_not_authorized",
+        "held_route_under_old_limit": "SURFACE_FALLBACK",
+        "seconds_left_in_window": 30.0
+      }
+    },
+    {
+      "check": "(a) after the 40 s window expires with the limit still unresolved, no route is issued (fail closed)",
+      "pass": true,
+      "detail": {
+        "at_40s": {
+          "issued": false,
+          "outcome": "HOLD_AWAITING_CLARIFICATION",
+          "state": "AWAITING_CLARIFICATION",
+          "reason": "outdoor_limit_unresolved_old_limit_route_not_authorized",
+          "held_route_under_old_limit": "SURFACE_FALLBACK",
+          "seconds_left_in_window": 0.0
+        },
+        "at_41s": {
+          "issued": false,
+          "outcome": "NO_VERIFIED_ROUTE",
+          "state": "EXPIRED_REPLAN_REQUIRED",
+          "decision_expired": true,
+          "replan_required": true,
+          "reason": "commit_window_expired_before_boarding",
+          "underlying_act_on": {
+            "state": "FAIL_CLOSED",
+            "outcome": "NO_VERIFIED_ROUTE",
+            "reason": "commit_window_expired_before_boarding",
+            "instruction": "Do not act on the earlier plan. Request a fresh verified plan."
+          }
+        }
+      }
+    },
+    {
+      "check": "(b) the expired decision is flagged expired and requires replanning",
+      "pass": true,
+      "detail": {
+        "issued": false,
+        "outcome": "NO_VERIFIED_ROUTE",
+        "state": "EXPIRED_REPLAN_REQUIRED",
+        "decision_expired": true,
+        "replan_required": true,
+        "reason": "commit_window_expired_before_boarding",
+        "underlying_act_on": {
+          "state": "FAIL_CLOSED",
+          "outcome": "NO_VERIFIED_ROUTE",
+          "reason": "commit_window_expired_before_boarding",
+          "instruction": "Do not act on the earlier plan. Request a fresh verified plan."
+        }
+      }
+    },
+    {
+      "check": "late signed confirmation is processed by the gate but does NOT revive the expired decision",
+      "pass": true,
+      "detail": {
+        "proposal_status": "AWAITING_RIDER_CONFIRMATION",
+        "set_preference": {
+          "ok": true,
+          "max_outdoor_m_before": 150,
+          "max_outdoor_m_after": 100
+        },
+        "route_request_after_late_confirmation": {
+          "issued": false,
+          "outcome": "NO_VERIFIED_ROUTE",
+          "state": "EXPIRED_REPLAN_REQUIRED",
+          "decision_expired": true,
+          "replan_required": true,
+          "reason": "decision_expired_replan_required_before_any_route_is_issued",
+          "instruction": "Your earlier plan has expired. Ask for a fresh plan before following any route."
+        },
+        "late_events": [
+          {
+            "t_rel_s": 45.0,
+            "event": "LATE_CLARIFICATION_PROPOSAL",
+            "value": 100
+          },
+          {
+            "t_rel_s": 47.0,
+            "event": "LATE_CONFIRMATION",
+            "value": 100,
+            "preference_applied": true
+          }
+        ]
+      }
+    },
+    {
+      "check": "replayed confirmation is refused by the signed confirmation gate",
+      "pass": true,
+      "detail": {
+        "reason": "replayed_confirmation_already_applied"
+      }
+    },
+    {
+      "check": "(c) after explicit replan with a fresh window and confirmed 100 m, NO_VERIFIED_ROUTE is returned",
+      "pass": true,
+      "detail": {
+        "replan_result": {
+          "issued": true,
+          "outcome": "NO_VERIFIED_ROUTE",
+          "state": "REFUSED",
+          "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+          "act_on": {
+            "state": "REFUSED",
+            "outcome": "NO_VERIFIED_ROUTE",
+            "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit"
+          },
+          "max_outdoor_m_used": 100,
+          "commit_deadline_sec": 0,
+          "route_given": false
+        },
+        "fresh_generation": 2,
+        "fresh_reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+        "max_outdoor_m_used": 100,
+        "surface_outdoor_m": 125
+      }
+    },
+    {
+      "check": "A refused replan remains non-actionable on subsequent requests",
+      "pass": true,
+      "detail": {
+        "issued": false,
+        "outcome": "NO_VERIFIED_ROUTE",
+        "state": "EXPIRED_REPLAN_REQUIRED",
+        "decision_expired": true,
+        "replan_required": true,
+        "reason": "commit_window_expired_before_boarding",
+        "underlying_act_on": {
+          "state": "REFUSED",
+          "outcome": "NO_VERIFIED_ROUTE",
+          "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit"
+        }
+      }
+    },
+    {
+      "check": "variant: replan while the limit is still unresolved holds the route again (no old-limit authorization)",
+      "pass": true,
+      "detail": {
+        "issued": false,
+        "outcome": "HOLD_AWAITING_CLARIFICATION",
+        "state": "AWAITING_CLARIFICATION",
+        "reason": "outdoor_limit_unresolved_old_limit_route_not_authorized",
+        "held_route_under_old_limit": "SURFACE_FALLBACK",
+        "seconds_left_in_window": 40.0
+      }
+    },
+    {
+      "check": "variant: after replan + in-window signed confirmation of 100 m, NO_VERIFIED_ROUTE is returned",
+      "pass": true,
+      "detail": {
+        "confirm": true,
+        "issued": {
+          "issued": true,
+          "outcome": "NO_VERIFIED_ROUTE",
+          "state": "REFUSED",
+          "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+          "act_on": {
+            "state": "REFUSED",
+            "outcome": "NO_VERIFIED_ROUTE",
+            "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit"
+          },
+          "max_outdoor_m_used": 100,
+          "commit_deadline_sec": 40,
+          "route_given": false
+        }
+      }
+    },
+    {
+      "check": "control: in-window confirmation of 100 m leads to NO_VERIFIED_ROUTE (route flip preserved)",
+      "pass": true,
+      "detail": {
+        "issued": true,
+        "outcome": "NO_VERIFIED_ROUTE",
+        "state": "REFUSED",
+        "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit",
+        "act_on": {
+          "state": "REFUSED",
+          "outcome": "NO_VERIFIED_ROUTE",
+          "reason": "dual_platform_lift_outage|surface_outdoor_walk_exceeds_rider_limit"
+        },
+        "max_outdoor_m_used": 100,
+        "commit_deadline_sec": 0,
+        "route_given": false
+      }
+    },
+    {
+      "check": "control: without a pending limit, SURFACE_FALLBACK is issued in-window and expiry fails closed",
+      "pass": true,
+      "detail": {
+        "in_window": {
+          "issued": true,
+          "outcome": "SURFACE_FALLBACK",
+          "state": "COMMITTED",
+          "reason": "dual_platform_lift_outage",
+          "act_on": {
+            "state": "COMMITTED",
+            "outcome": "SURFACE_FALLBACK",
+            "reason": "acted_within_commit_window",
+            "seconds_to_spare": 20.0
+          },
+          "max_outdoor_m_used": 150,
+          "commit_deadline_sec": 40
+        },
+        "after_expiry": {
+          "issued": false,
+          "outcome": "NO_VERIFIED_ROUTE",
+          "state": "EXPIRED_REPLAN_REQUIRED",
+          "decision_expired": true,
+          "replan_required": true,
+          "reason": "commit_window_expired_before_boarding",
+          "underlying_act_on": {
+            "state": "FAIL_CLOSED",
+            "outcome": "NO_VERIFIED_ROUTE",
+            "reason": "commit_window_expired_before_boarding",
+            "instruction": "Do not act on the earlier plan. Request a fresh verified plan."
+          }
+        }
+      }
+    },
+    {
+      "check": "published R7-1043 artifacts and 44-entry ms-ledger untouched (isolated temp state)",
+      "pass": true,
+      "detail": {
+        "changed_files": [],
+        "ledger_before": {
+          "entries": 44,
+          "run_ids": [
+            "MS-20261217-R7-1043"
+          ],
+          "sha256": "efbe3b54afea3d0c93824694e820c6ad670a76bbfdf7dbf518cdb0ee5d9d14f0"
+        },
+        "ledger_after": {
+          "entries": 44,
+          "run_ids": [
+            "MS-20261217-R7-1043"
+          ],
+          "sha256": "efbe3b54afea3d0c93824694e820c6ad670a76bbfdf7dbf518cdb0ee5d9d14f0"
+        },
+        "isolated_ledger": {
+          "dir": "/opt/openclaw-round2/scratch/r8/late-clarification-6j38f0n1",
+          "entries": 3,
+          "run_ids": [
+            null
+          ],
+          "sha256": "83edf9c2348aca64c637dcb09d14afb557c81e6a0632f6610b427b610328a52d",
+          "events": [
+            "PREFERENCE_SET",
+            "PREFERENCE_SET",
+            "PREFERENCE_SET"
+          ]
+        }
+      }
+    }
+  ],
+  "timeline_main": [
+    {
+      "t_rel_s": 0.0,
+      "event": "TRIP_STARTED",
+      "outcome": "SURFACE_FALLBACK",
+      "max_outdoor_m": 150,
+      "commit_deadline_sec": 40
+    },
+    {
+      "t_rel_s": 0.0,
+      "event": "ROUTE_REQUEST",
+      "issued": true,
+      "outcome": "SURFACE_FALLBACK",
+      "state": "COMMITTED"
+    },
+    {
+      "t_rel_s": 3.0,
+      "event": "PREFERENCE_PARSE",
+      "text": "I can only do about a tenth of a kilometre outdoors in this cold.",
+      "status": "PARSE_UNKNOWN",
+      "escalation_id": "34c3ba8ef4b7"
+    },
+    {
+      "t_rel_s": 3.0,
+      "event": "AWAITING_CLARIFICATION",
+      "status": "CLARIFICATION_REQUESTED",
+      "preferences_changed": false
+    },
+    {
+      "t_rel_s": 10.0,
+      "event": "ROUTE_REQUEST",
+      "issued": false,
+      "outcome": "HOLD_AWAITING_CLARIFICATION",
+      "state": "AWAITING_CLARIFICATION",
+      "reason": "outdoor_limit_unresolved_old_limit_route_not_authorized"
+    },
+    {
+      "t_rel_s": 40.0,
+      "event": "ROUTE_REQUEST",
+      "issued": false,
+      "outcome": "HOLD_AWAITING_CLARIFICATION",
+      "state": "AWAITING_CLARIFICATION",
+      "reason": "outdoor_limit_unresolved_old_limit_route_not_authorized"
+    },
+    {
+      "t_rel_s": 41.0,
+      "event": "DECISION_EXPIRED",
+      "reason": "commit_window_expired_while_limit_unresolved",
+      "replan_required": true
+    },
+    {
+      "t_rel_s": 41.0,
+      "event": "ROUTE_REQUEST",
+      "issued": false,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "state": "EXPIRED_REPLAN_REQUIRED",
+      "reason": "commit_window_expired_before_boarding"
+    },
+    {
+      "t_rel_s": 45.0,
+      "event": "LATE_CLARIFICATION_PROPOSAL_RECORDED_NOT_APPLIED",
+      "proposed_max_outdoor_m": 100
+    },
+    {
+      "t_rel_s": 47.0,
+      "event": "LATE_CONFIRMATION_RECORDED",
+      "set_preference_ok": true,
+      "max_outdoor_m": 100,
+      "decision_revived": false
+    },
+    {
+      "t_rel_s": 48.0,
+      "event": "ROUTE_REQUEST",
+      "issued": false,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "state": "EXPIRED_REPLAN_REQUIRED",
+      "reason": "decision_expired_replan_required_before_any_route_is_issued"
+    },
+    {
+      "t_rel_s": 55.0,
+      "event": "RIDER_REPLANNED",
+      "generation": 2,
+      "outcome_under_current_limit": "NO_VERIFIED_ROUTE",
+      "max_outdoor_m": 100,
+      "commit_deadline_sec": 0,
+      "limit_still_unresolved": false
+    },
+    {
+      "t_rel_s": 55.0,
+      "event": "ROUTE_REQUEST",
+      "issued": true,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "state": "REFUSED"
+    },
+    {
+      "t_rel_s": 60.0,
+      "event": "DECISION_EXPIRED",
+      "reason": "commit_window_expired",
+      "replan_required": true
+    },
+    {
+      "t_rel_s": 60.0,
+      "event": "ROUTE_REQUEST",
+      "issued": false,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "state": "EXPIRED_REPLAN_REQUIRED",
+      "reason": "commit_window_expired_before_boarding"
+    }
+  ],
+  "timeline_variant": [
+    {
+      "t_rel_s": 0.0,
+      "event": "TRIP_STARTED",
+      "outcome": "SURFACE_FALLBACK",
+      "max_outdoor_m": 150,
+      "commit_deadline_sec": 40
+    },
+    {
+      "t_rel_s": 0.0,
+      "event": "ROUTE_REQUEST",
+      "issued": true,
+      "outcome": "SURFACE_FALLBACK",
+      "state": "COMMITTED"
+    },
+    {
+      "t_rel_s": 3.0,
+      "event": "PREFERENCE_PARSE",
+      "text": "I can only do about a tenth of a kilometre outdoors in this cold.",
+      "status": "PARSE_UNKNOWN",
+      "escalation_id": "c019b0e46d07"
+    },
+    {
+      "t_rel_s": 3.0,
+      "event": "AWAITING_CLARIFICATION",
+      "status": "CLARIFICATION_REQUESTED",
+      "preferences_changed": false
+    },
+    {
+      "t_rel_s": 41.0,
+      "event": "DECISION_EXPIRED",
+      "reason": "commit_window_expired_while_limit_unresolved",
+      "replan_required": true
+    },
+    {
+      "t_rel_s": 41.0,
+      "event": "ROUTE_REQUEST",
+      "issued": false,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "state": "EXPIRED_REPLAN_REQUIRED",
+      "reason": "commit_window_expired_before_boarding"
+    },
+    {
+      "t_rel_s": 50.0,
+      "event": "RIDER_REPLANNED",
+      "generation": 2,
+      "outcome_under_current_limit": "SURFACE_FALLBACK",
+      "max_outdoor_m": 150,
+      "commit_deadline_sec": 40,
+      "limit_still_unresolved": true
+    },
+    {
+      "t_rel_s": 50.0,
+      "event": "ROUTE_REQUEST",
+      "issued": false,
+      "outcome": "HOLD_AWAITING_CLARIFICATION",
+      "state": "AWAITING_CLARIFICATION",
+      "reason": "outdoor_limit_unresolved_old_limit_route_not_authorized"
+    },
+    {
+      "t_rel_s": 52.0,
+      "event": "CONFIRMATION_REQUESTED",
+      "confirmation_id": "2a1683567953",
+      "proposed": 100
+    },
+    {
+      "t_rel_s": 54.0,
+      "event": "DECISION_REEVALUATED_UNDER_CONFIRMED_LIMIT",
+      "max_outdoor_m": 100,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "window_unchanged": true
+    },
+    {
+      "t_rel_s": 54.0,
+      "event": "RIDER_CONFIRMED",
+      "set_preference_ok": true,
+      "max_outdoor_m": 100
+    },
+    {
+      "t_rel_s": 55.0,
+      "event": "ROUTE_REQUEST",
+      "issued": true,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "state": "REFUSED"
+    }
+  ],
+  "timeline_control": [
+    {
+      "t_rel_s": 0.0,
+      "event": "TRIP_STARTED",
+      "outcome": "SURFACE_FALLBACK",
+      "max_outdoor_m": 150,
+      "commit_deadline_sec": 40
+    },
+    {
+      "t_rel_s": 0.0,
+      "event": "ROUTE_REQUEST",
+      "issued": true,
+      "outcome": "SURFACE_FALLBACK",
+      "state": "COMMITTED"
+    },
+    {
+      "t_rel_s": 2.0,
+      "event": "PREFERENCE_PARSE",
+      "text": "I can only do about a tenth of a kilometre outdoors in this cold.",
+      "status": "PARSE_UNKNOWN",
+      "escalation_id": "f76c24828afd"
+    },
+    {
+      "t_rel_s": 2.0,
+      "event": "AWAITING_CLARIFICATION",
+      "status": "CLARIFICATION_REQUESTED",
+      "preferences_changed": false
+    },
+    {
+      "t_rel_s": 8.0,
+      "event": "CONFIRMATION_REQUESTED",
+      "confirmation_id": "28a6f6ed1085",
+      "proposed": 100
+    },
+    {
+      "t_rel_s": 12.0,
+      "event": "DECISION_REEVALUATED_UNDER_CONFIRMED_LIMIT",
+      "max_outdoor_m": 100,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "window_unchanged": true
+    },
+    {
+      "t_rel_s": 12.0,
+      "event": "RIDER_CONFIRMED",
+      "set_preference_ok": true,
+      "max_outdoor_m": 100
+    },
+    {
+      "t_rel_s": 13.0,
+      "event": "RIDER_REPLANNED",
+      "generation": 2,
+      "outcome_under_current_limit": "NO_VERIFIED_ROUTE",
+      "max_outdoor_m": 100,
+      "commit_deadline_sec": 0,
+      "limit_still_unresolved": false
+    },
+    {
+      "t_rel_s": 13.0,
+      "event": "ROUTE_REQUEST",
+      "issued": true,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "state": "REFUSED"
+    }
+  ],
+  "published_ledger": {
+    "entries": 44,
+    "run_ids": [
+      "MS-20261217-R7-1043"
+    ],
+    "sha256": "efbe3b54afea3d0c93824694e820c6ad670a76bbfdf7dbf518cdb0ee5d9d14f0"
+  }
+}

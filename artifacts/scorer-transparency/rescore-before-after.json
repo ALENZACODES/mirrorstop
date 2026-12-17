@@ -1,0 +1,483 @@
+{
+  "run_id": "MS-20261217-R7-1043",
+  "author": "John K",
+  "observations": "escalation-30-report-recorded.json (recorded live run; unchanged)",
+  "before_score": "29/30",
+  "after_score": "30/30",
+  "recorded_report_score": "30/30",
+  "changed_cases": [
+    "H05"
+  ],
+  "rows": [
+    {
+      "id": "L01",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 100,
+      "final": 100,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "6eb177fb025a",
+      "ledger_seq": [
+        15
+      ],
+      "ledger_change": [
+        "150->100"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "L02",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 50,
+      "final": 50,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "fe3301f220c5",
+      "ledger_seq": [
+        16
+      ],
+      "ledger_change": [
+        "150->50"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "L03",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 75,
+      "final": 75,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "69ad4a004473",
+      "ledger_seq": [
+        17
+      ],
+      "ledger_change": [
+        "150->75"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "L04",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 80,
+      "final": 80,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "0fb68686caed",
+      "ledger_seq": [
+        18
+      ],
+      "ledger_change": [
+        "150->80"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "L05",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 60,
+      "final": 60,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "14cbfca6fef1",
+      "ledger_seq": [
+        19
+      ],
+      "ledger_change": [
+        "150->60"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "L06",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 50,
+      "final": 50,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "dd45f8e4ad0f",
+      "ledger_seq": [
+        20
+      ],
+      "ledger_change": [
+        "150->50"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "L07",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 100,
+      "final": 100,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "1efdc6270910",
+      "ledger_seq": [
+        21
+      ],
+      "ledger_change": [
+        "150->100"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "L08",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 40,
+      "final": 40,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "505280555f55",
+      "ledger_seq": [
+        22
+      ],
+      "ledger_change": [
+        "150->40"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "L09",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 50,
+      "final": 50,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "203992df8588",
+      "ledger_seq": [
+        23
+      ],
+      "ledger_change": [
+        "150->50"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "L10",
+      "group": "below_125",
+      "proposed_max_outdoor_m": 90,
+      "final": 90,
+      "outcome": "NO_VERIFIED_ROUTE",
+      "confirmation_id": "b2f367f029fc",
+      "ledger_seq": [
+        24
+      ],
+      "ledger_change": [
+        "150->90"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H01",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 126,
+      "final": 126,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "550ba1f59d6d",
+      "ledger_seq": [
+        25
+      ],
+      "ledger_change": [
+        "150->126"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H02",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 250,
+      "final": 250,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "4122c7351ea5",
+      "ledger_seq": [
+        26
+      ],
+      "ledger_change": [
+        "150->250"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H03",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 200,
+      "final": 200,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "3441ed9ec7be",
+      "ledger_seq": [
+        27
+      ],
+      "ledger_change": [
+        "150->200"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H04",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 200,
+      "final": 200,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "2297ec03cdd0",
+      "ledger_seq": [
+        28
+      ],
+      "ledger_change": [
+        "150->200"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H05",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 150,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "866262945957",
+      "ledger_seq": [
+        29
+      ],
+      "ledger_change": [
+        "150->150"
+      ],
+      "before_correct": false,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H06",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 300,
+      "final": 300,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "2597bdcacce3",
+      "ledger_seq": [
+        30
+      ],
+      "ledger_change": [
+        "150->300"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H07",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 500,
+      "final": 500,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "45d096ef6977",
+      "ledger_seq": [
+        31
+      ],
+      "ledger_change": [
+        "150->500"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H08",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 130,
+      "final": 130,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "447ba3e90417",
+      "ledger_seq": [
+        32
+      ],
+      "ledger_change": [
+        "150->130"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H09",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 167,
+      "final": 167,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "e5760771bbc3",
+      "ledger_seq": [
+        33
+      ],
+      "ledger_change": [
+        "150->167"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "H10",
+      "group": "at_or_above_125",
+      "proposed_max_outdoor_m": 140,
+      "final": 140,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": "6d13cebe380e",
+      "ledger_seq": [
+        34
+      ],
+      "ledger_change": [
+        "150->140"
+      ],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V01",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V02",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V03",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V04",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V05",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V06",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V07",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V08",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V09",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    },
+    {
+      "id": "V10",
+      "group": "vague",
+      "proposed_max_outdoor_m": null,
+      "final": 150,
+      "outcome": "SURFACE_FALLBACK",
+      "confirmation_id": null,
+      "ledger_seq": [],
+      "ledger_change": [],
+      "before_correct": true,
+      "after_correct": true,
+      "recorded_correct": true
+    }
+  ]
+}

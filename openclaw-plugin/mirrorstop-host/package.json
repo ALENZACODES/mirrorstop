@@ -1,0 +1,20 @@
+{
+  "name": "mirrorstop-host",
+  "version": "1.0.0",
+  "description": "MIRRORSTOP withdraw-only host plugin for OpenClaw: step-free detour planning in NVIDIA OpenShell, consent can only be withdrawn.",
+  "author": "John K",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.13"
+  },
+  "dependencies": {
+    "typebox": "*"
+  }
+}
